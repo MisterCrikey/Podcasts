@@ -274,19 +274,33 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .pleft .seekrow{max-width:none}
 .pleft .btns{justify-content:center;gap:16px;margin-top:6px}
 
-/* FIT TO SCREEN: the cover is sized from the screen HEIGHT so title, credits, seek bar and buttons always fit (pc + phone) */
-.pbody{padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.pleft{--cv:clamp(130px,calc(100vh - 540px),380px);overflow-y:auto;overflow-x:hidden;gap:14px;scrollbar-width:none}
+/* FIT TO SCREEN: the cover wrapper takes ALL the space left after the text and controls, and the cover is the biggest
+   square that fits inside it (container units). so on every pc/phone the cover is as large as possible, never cropped. */
+.pbody{padding-bottom:max(22px,env(safe-area-inset-bottom));grid-template-columns:minmax(340px,540px) 1fr}
+.pleft{overflow-y:auto;overflow-x:hidden;gap:clamp(8px,1.8vh,16px);scrollbar-width:none;justify-content:flex-start}
 .pleft::-webkit-scrollbar{display:none}
-.pleft .cover{width:min(100%,var(--cv))}
-@supports (height:100dvh){.pleft{--cv:clamp(130px,calc(100dvh - 540px),380px)}}
-.ptitle{font-size:clamp(1.25rem,3.2vh,1.7rem)}
-@media (max-height:700px){.pdesc{display:none}.credits{padding:9px 12px}}
-@media (max-height:560px){.credits{display:none}}
+.cvwrap{flex:1 1 0;min-height:150px;container-type:size;display:grid;place-items:center}
+.pleft .cover{flex:none;width:min(100cqw,100cqh);height:min(100cqw,100cqh);aspect-ratio:1/1;margin:0}
+.ptitle{font-size:clamp(1.25rem,3.2vh,1.75rem)}
+@media (max-height:760px){.pdesc{display:none}}
+
+/* bigger, easier controls in the player (sized from screen height so they still fit on short screens) */
+.pleft .btns{gap:clamp(10px,2.4vw,20px);margin-top:4px}
+.pleft .ib{width:clamp(48px,7.2vh,62px);height:clamp(48px,7.2vh,62px)}
+.pleft .ib svg{width:clamp(24px,3.6vh,32px);height:clamp(24px,3.6vh,32px)}
+.pleft .ib.skip{width:clamp(56px,8.6vh,74px);font-size:clamp(.9rem,2vh,1.05rem)}
+.pleft .ib.big{width:clamp(66px,10.5vh,88px);height:clamp(66px,10.5vh,88px)}
+.pleft .ib.big svg{width:clamp(34px,5.4vh,46px);height:clamp(34px,5.4vh,46px)}
+.pleft .seekrow{font-size:.85rem}
+.pleft input[type=range]{height:28px}
+.pleft input[type=range]::-webkit-slider-runnable-track{height:10px}
+.pleft input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px}
+.pleft input[type=range]::-moz-range-thumb{width:26px;height:26px}
+.pleft .speed{padding:8px 20px;font-size:1rem}
 @media (max-width:860px){
-  .pleft{--cv:clamp(130px,calc(100vh - 560px),340px);justify-content:center;gap:12px}
-  @supports (height:100dvh){.pleft{--cv:clamp(130px,calc(100dvh - 560px),340px)}}
-  .pbody{padding:6px 20px max(20px,env(safe-area-inset-bottom))}
+  .pbody{grid-template-columns:1fr;padding:6px 20px max(20px,env(safe-area-inset-bottom))}
+  .pleft{gap:clamp(8px,1.6vh,14px)}
+  .pleft .btns{gap:clamp(8px,2.6vw,14px)}
 }
 
 /* transcript, lyrics style */
@@ -323,8 +337,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   .miniProg{display:block;position:absolute;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),#fff)}
 
   .tabs{display:flex}
-  .pbody{grid-template-columns:1fr;padding:8px 22px 24px;gap:0}
-  .pleft{justify-content:flex-start;overflow-y:auto}
   #player[data-view="listen"] .pright{display:none}
   #player[data-view="text"] .pleft{display:none}
   #lyrics{padding:30vh 22px}
@@ -388,6 +400,38 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   .sptitle,.spstudio,.sptag{animation-duration:.01s;animation-delay:0s;opacity:1}
   .spline{animation-duration:.01s;animation-delay:0s;width:min(260px,60vw)}
 }
+
+/* ==========================================================
+   CREDITS: button in the header opens a glass panel about the authors
+   ========================================================== */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pleft .credbtn{align-self:center;width:auto;padding:6px 16px;font-size:.85rem;font-weight:500}
+.credbtn{flex:none;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.85);font-weight:600;font-size:.95rem;text-shadow:0 1px 3px rgba(0,25,55,.6);
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.26) 50%,rgba(0,40,80,.2) 50%,rgba(255,255,255,.22));
+  box-shadow:0 3px 8px rgba(0,30,60,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+#credits{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  background:rgba(2,24,44,.7);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+#credits.show{opacity:1;visibility:visible;transition:opacity .3s ease}
+.cpanel{position:relative;width:min(100%,620px);max-height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.85);color:#fff;transform:translateY(18px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(ellipse 90% 40% at 25% -5%,rgba(255,255,255,.5),transparent 65%),linear-gradient(165deg,color-mix(in srgb,var(--c1) 30%,var(--c2)),var(--c2) 45%,var(--c3));
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.9)}
+#credits.show .cpanel{transform:none}
+.chead{flex:none;text-align:center;padding:26px 56px 14px;border-bottom:1px solid rgba(255,255,255,.4)}
+.chead h2{font-size:1.7rem;font-weight:600;text-shadow:0 2px 4px rgba(0,25,55,.6)}
+.chead p{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;color:var(--muted)}
+.cclose{position:absolute;right:14px;top:14px;z-index:2}
+.cbody{overflow-y:auto;padding:18px 22px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cempty{text-align:center;color:var(--muted);line-height:1.5;padding:18px 8px 26px}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cperson{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.6);
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1))}
+.cava{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:700;text-shadow:0 1px 3px rgba(0,25,55,.5);overflow:hidden;position:relative;
+  border:2px solid #fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,30,60,.35)}
+.cava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cperson b{display:block;font-size:1rem;text-shadow:0 1px 3px rgba(0,25,55,.6)}
+.cperson span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.cfoot{flex:none;text-align:center;padding:12px 20px 18px;font-size:.9rem;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,25,55,.6)}
 </style>
 </head>
 
@@ -443,6 +487,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 </div>
 
 <!-- ============ PLAYER SCREEN ============ -->
+<div id="credits" aria-hidden="true" role="dialog" aria-label="Credits">
+  <div class="cpanel">
+    <button class="ib cclose" id="closeCredits" data-ic="down" aria-label="Close credits" type="button"></button>
+    <div class="chead"><h2>Credits</h2><p id="cEp"></p></div>
+    <div class="cbody"><div class="clist" id="cList"></div></div>
+    <div class="cfoot">A Grade 4 Investigation production<br>🌍 Sharing The Planet</div>
+  </div>
+</div>
+
 <div id="zoom" aria-hidden="true"><div class="zbox"></div></div>
 
 <div id="player" data-view="listen" aria-label="Player">
@@ -461,13 +514,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
   <div class="pbody">
     <div class="pleft">
-      <div class="cover" id="pCover" role="button" tabindex="0" aria-label="View cover close up">🎧</div>
+      <div class="cvwrap"><div class="cover" id="pCover" role="button" tabindex="0" aria-label="View cover close up">🎧</div></div>
       <div>
         <div class="ptitle" id="pTitle">Select an episode</div>
         <div class="pcat" id="pCat"></div>
         <div class="pdesc" id="pDesc"></div>
       </div>
-      <div class="credits"><h4>Produced by</h4><p id="pLearners">Learner names will appear here.</p></div>
+      <button class="credbtn" id="openCredits" type="button"><span aria-hidden="true">✨</span> Credits</button>
       <div>
         <div class="seekrow"><span class="tcur">0:00</span><input type="range" class="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span class="tdur">0:00</span></div>
         <div class="btns">
@@ -782,7 +835,6 @@ function load(i, play, openScreen){
   $("#mCat").textContent   = $("#pCat").textContent   = `${c.emoji} ${c.label}`;
   $("#pFrom").textContent  = `Playing from ${c.label}`;
   $("#pDesc").textContent  = e.desc;
-  $("#pLearners").textContent = e.learners || "Learner names will appear here.";
   $$(".card").forEach(x => x.classList.toggle("playing", +x.dataset.i === i));
 
   if (openScreen || playerOpen) applyTheme(e.cat);   // the player wears the episode's colors
@@ -1038,6 +1090,38 @@ document.addEventListener("dragstart",   e => e.preventDefault());
   z.addEventListener("click", close);
   // capture phase: Escape closes the close-up first, without also closing the player
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && z.classList.contains("show")){ ev.stopImmediatePropagation(); close(); } }, true);
+})();
+
+/* ---------- CREDITS (per episode) ----------
+   uses the "learners" text of each episode. write names separated by commas.
+   add a role in brackets if you want:  learners:"Maria (Narrator), João (Writer), Ana"  */
+(function(){
+  const box = document.getElementById("credits"), list = $("#cList"), ep = $("#cEp");
+  const open = () => {
+    if (current < 0) return;
+    const e = EPISODES[current];
+    ep.textContent = e.title;
+    const people = (e.learners || "").split(",").map(t => t.trim()).filter(Boolean).map(t => {
+      const m = t.match(/^(.*?)\s*(?:\(\s*(.+?)\s*\)|\s[-–]\s(.+))$/);
+      return m && m[1] ? { name:m[1].trim(), role:(m[2] || m[3]).trim() } : { name:t, role:"" };
+    });
+    list.innerHTML = "";
+    if (!people.length){
+      list.innerHTML = '<p class="cempty" style="grid-column:1/-1">Credits for this episode are coming soon.</p>';
+    } else people.forEach(a => {
+      const row = document.createElement("div"); row.className = "cperson";
+      const ava = document.createElement("div"); ava.className = "cava"; ava.textContent = (a.name[0] || "?").toUpperCase();
+      const txt = document.createElement("div"), b = document.createElement("b"), sp = document.createElement("span");
+      b.textContent = a.name; sp.textContent = a.role || "Learner"; txt.append(b, sp);
+      row.append(ava, txt); list.append(row);
+    });
+    box.classList.add("show"); box.setAttribute("aria-hidden", "false");
+  };
+  const close = () => { box.classList.remove("show"); box.setAttribute("aria-hidden", "true"); };
+  $("#openCredits").addEventListener("click", open);
+  $("#closeCredits").addEventListener("click", close);
+  box.addEventListener("click", ev => { if (ev.target === box) close(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.classList.contains("show")){ ev.stopImmediatePropagation(); close(); } }, true);
 })();
 
 /* ---------- GO! ---------- */
