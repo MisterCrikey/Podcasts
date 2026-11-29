@@ -373,8 +373,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .sphead{margin-top:26px;font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.04em;opacity:0;text-shadow:0 1px 3px rgba(0,30,60,.6);
   animation:spfade 1.4s ease 6.4s forwards}
 .sphead b{font-size:1.4em;vertical-align:-.1em;margin-right:8px;font-weight:400}
-.spsound{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:.8rem;letter-spacing:.06em;opacity:0;transition:opacity .4s;z-index:2;text-shadow:0 1px 3px rgba(0,30,60,.6)}
-.spsound.on{opacity:.9}
+#splash.wait *{animation-play-state:paused!important}   /* nothing moves until the sound starts */
+.spgate{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;
+  padding:16px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.9);font-size:1.15rem;font-weight:600;letter-spacing:.06em;color:#0a4466;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.8) 50%,rgba(190,240,255,.7) 50%,rgba(255,255,255,.92));
+  box-shadow:0 0 26px rgba(255,255,255,.7),0 8px 22px rgba(0,40,80,.4),inset 0 1px 0 #fff;animation:spgate 2.4s ease-in-out infinite!important;animation-play-state:running!important}
+#splash.blocked.wait .spgate{display:flex}
+#splash.wait .spgate{animation-play-state:running!important}
+@keyframes spgate{50%{transform:translate(-50%,-50%) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){
   #splash .sp{display:none}
   .sphead{animation-duration:.01s;animation-delay:0s;opacity:1}
@@ -385,7 +392,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 </head>
 
 <body>
-<div id="splash" aria-label="Glorbic. A Grade 4 Investigation production. Sharing The Planet.">
+<div id="splash" class="wait" aria-label="Glorbic. A Grade 4 Investigation production. Sharing The Planet.">
   <div class="spbox">
     <h1 class="sptitle">Glorbic</h1>
     <div class="spstudio">A Grade 4 Investigation production</div>
@@ -393,7 +400,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <div class="sptag">Sharing The Planet</div>
     <div class="sphead"><b>🎧</b>Use headphones for a better experience.</div>
   </div>
-  <div class="spsound" id="spSound">🔊 Tap once for sound</div>
+  <button class="spgate" id="spGate" type="button"><span>🔊</span>Tap to enter</button>
 </div>
 
 <div class="fx" aria-hidden="true"></div>
@@ -976,31 +983,40 @@ document.addEventListener("dragstart",   e => e.preventDefault());
     h += `<i class="sp ${k}" style="${size}left:0;top:0;--x0:${x0}vw;--x1:${x1}vw;--y0:${y0}vh;--y1:${y1}vh;--r0:${rnd(-30, 30) | 0}deg;--r1:${rnd(-60, 60) | 0}deg;--o:${rnd(.5, .95).toFixed(2)};--d:${rnd(4.5, 7.5).toFixed(1)}s;--w:${rnd(0, 2.2).toFixed(1)}s"></i>`;
   }
   sp.insertAdjacentHTML("afterbegin", h);
-  /* splash sound: put your file at audio/splash.mp3 (change the name here if you like).
-     browsers often block sound until the person touches the page, so if that happens the first tap
-     starts the sound (and a tiny hint says so); the next tap skips the splash. */
+  /* SPLASH SOUND: always plays. browsers only allow sound after a touch/click, so:
+     1) we try to play right away (works when the browser allows it), and the splash starts with the sound;
+     2) if the browser blocks it, the splash waits behind a glossy "Tap to enter" button, and the tap starts
+        the sound AND the animation together. so the sound is never skipped.
+     file: audio/splash.mp3 */
   const SPLASH_SOUND = "audio/splash.mp3";
-  const hint = document.getElementById("spSound");
+  const gate = document.getElementById("spGate");
   const snd = new Audio(SPLASH_SOUND);
-  snd.preload = "auto"; snd.volume = .85;
-  let soundOk = true, soundOn = false;
-  snd.onerror = () => { soundOk = false; hint.classList.remove("on"); };
-  const startSound = () => snd.play().then(() => { soundOn = true; hint.classList.remove("on"); }).catch(() => {});
-  startSound();
-  setTimeout(() => { if (!soundOn && soundOk && !done) hint.classList.add("on"); }, 900);
+  snd.preload = "auto"; snd.volume = .9;
+  let done = false, started = false;
 
-  let done = false;
   const close = () => {
     if (done) return; done = true;
     sp.classList.add("gone");
     const fade = setInterval(() => { snd.volume = Math.max(0, snd.volume - .08); if (snd.volume <= 0){ snd.pause(); clearInterval(fade); } }, 90);
     setTimeout(() => sp.remove(), 1000);
   };
+  const begin = () => {                    // sound is going: let the animation run
+    if (started) return; started = true;
+    sp.classList.remove("wait");
+    setTimeout(close, 9800);
+  };
+  const tryPlay = () => snd.play().then(begin);
+
+  snd.onerror = begin;                      // file missing: still show the splash, just silent
+  tryPlay().catch(() => { if (!started) sp.classList.add("blocked"); });
+
   sp.addEventListener("click", () => {
-    if (!soundOn && soundOk){ startSound(); setTimeout(() => { if (!soundOn) close(); }, 300); return; }   // first tap = sound
-    close();
+    if (!started){
+      tryPlay().catch(begin);               // the tap is the permission the browser wanted
+      return;
+    }
+    close();                                // after it has started, a tap skips it
   });
-  setTimeout(close, 9800);
 })();
 
 /* ---------- COVER CLOSE-UP: tap the player cover to see it big, tap anywhere to close ---------- */
