@@ -274,6 +274,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .pleft .seekrow{max-width:none}
 .pleft .btns{justify-content:center;gap:16px;margin-top:6px}
 
+/* FIT TO SCREEN: the cover is sized from the screen HEIGHT so title, credits, seek bar and buttons always fit (pc + phone) */
+.pbody{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.pleft{--cv:clamp(130px,calc(100vh - 540px),380px);overflow-y:auto;overflow-x:hidden;gap:14px;scrollbar-width:none}
+.pleft::-webkit-scrollbar{display:none}
+.pleft .cover{width:min(100%,var(--cv))}
+@supports (height:100dvh){.pleft{--cv:clamp(130px,calc(100dvh - 540px),380px)}}
+.ptitle{font-size:clamp(1.25rem,3.2vh,1.7rem)}
+@media (max-height:700px){.pdesc{display:none}.credits{padding:9px 12px}}
+@media (max-height:560px){.credits{display:none}}
+@media (max-width:860px){
+  .pleft{--cv:clamp(130px,calc(100vh - 560px),340px);justify-content:center;gap:12px}
+  @supports (height:100dvh){.pleft{--cv:clamp(130px,calc(100dvh - 560px),340px)}}
+  .pbody{padding:6px 20px max(20px,env(safe-area-inset-bottom))}
+}
+
 /* transcript, lyrics style */
 .pright{min-height:0;position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.55);
   background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
@@ -354,8 +369,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .sptag{margin-top:16px;font-size:clamp(1.1rem,5vw,1.7rem);font-weight:400;letter-spacing:.08em;opacity:0;text-shadow:0 1px 4px rgba(0,30,60,.6);
   animation:spfade 1.4s ease 5s forwards}
 @keyframes spfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.sphead{margin-top:26px;font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.04em;opacity:0;text-shadow:0 1px 3px rgba(0,30,60,.6);
+  animation:spfade 1.4s ease 6.4s forwards}
+.sphead b{font-size:1.4em;vertical-align:-.1em;margin-right:8px;font-weight:400}
+.spsound{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:.8rem;letter-spacing:.06em;opacity:0;transition:opacity .4s;z-index:2;text-shadow:0 1px 3px rgba(0,30,60,.6)}
+.spsound.on{opacity:.9}
 @media (prefers-reduced-motion:reduce){
   #splash .sp{display:none}
+  .sphead{animation-duration:.01s;animation-delay:0s;opacity:1}
   .sptitle,.spstudio,.sptag{animation-duration:.01s;animation-delay:0s;opacity:1}
   .spline{animation-duration:.01s;animation-delay:0s;width:min(260px,60vw)}
 }
@@ -369,7 +391,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <div class="spstudio">A Grade 4 Investigation production</div>
     <i class="spline"></i>
     <div class="sptag">Sharing The Planet</div>
+    <div class="sphead"><b>🎧</b>Use headphones for a better experience.</div>
   </div>
+  <div class="spsound" id="spSound">🔊 Tap once for sound</div>
 </div>
 
 <div class="fx" aria-hidden="true"></div>
@@ -952,14 +976,31 @@ document.addEventListener("dragstart",   e => e.preventDefault());
     h += `<i class="sp ${k}" style="${size}left:0;top:0;--x0:${x0}vw;--x1:${x1}vw;--y0:${y0}vh;--y1:${y1}vh;--r0:${rnd(-30, 30) | 0}deg;--r1:${rnd(-60, 60) | 0}deg;--o:${rnd(.5, .95).toFixed(2)};--d:${rnd(4.5, 7.5).toFixed(1)}s;--w:${rnd(0, 2.2).toFixed(1)}s"></i>`;
   }
   sp.insertAdjacentHTML("afterbegin", h);
+  /* splash sound: put your file at audio/splash.mp3 (change the name here if you like).
+     browsers often block sound until the person touches the page, so if that happens the first tap
+     starts the sound (and a tiny hint says so); the next tap skips the splash. */
+  const SPLASH_SOUND = "audio/splash.mp3";
+  const hint = document.getElementById("spSound");
+  const snd = new Audio(SPLASH_SOUND);
+  snd.preload = "auto"; snd.volume = .85;
+  let soundOk = true, soundOn = false;
+  snd.onerror = () => { soundOk = false; hint.classList.remove("on"); };
+  const startSound = () => snd.play().then(() => { soundOn = true; hint.classList.remove("on"); }).catch(() => {});
+  startSound();
+  setTimeout(() => { if (!soundOn && soundOk && !done) hint.classList.add("on"); }, 900);
+
   let done = false;
   const close = () => {
     if (done) return; done = true;
     sp.classList.add("gone");
+    const fade = setInterval(() => { snd.volume = Math.max(0, snd.volume - .08); if (snd.volume <= 0){ snd.pause(); clearInterval(fade); } }, 90);
     setTimeout(() => sp.remove(), 1000);
   };
-  sp.addEventListener("click", close);
-  setTimeout(close, 7600);
+  sp.addEventListener("click", () => {
+    if (!soundOn && soundOk){ startSound(); setTimeout(() => { if (!soundOn) close(); }, 300); return; }   // first tap = sound
+    close();
+  });
+  setTimeout(close, 9800);
 })();
 
 /* ---------- COVER CLOSE-UP: tap the player cover to see it big, tap anywhere to close ---------- */
