@@ -252,7 +252,19 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
 .pbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:56px;padding:12px 56px 32px;max-width:1300px;width:100%;margin:0 auto}
 .pleft{display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0}
-.pleft .cover{width:100%;max-width:380px;margin:0 auto;font-size:6rem;border-radius:18px;border-width:2px;box-shadow:0 14px 30px rgba(0,30,70,.45)}
+.pleft .cover{flex:none;width:min(100%,380px);height:auto;aspect-ratio:1/1;margin:0 auto;font-size:6rem;border-radius:18px;border-width:2px;box-shadow:0 14px 30px rgba(0,30,70,.45);cursor:zoom-in}
+.pleft .cover img{object-fit:contain;pointer-events:none}   /* whole picture always visible, never cropped or stretched */
+.pleft .cover::after{display:none}                           /* no gloss over the artwork */
+
+/* COVER CLOSE-UP (tap the cover in the player) */
+#zoom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+  background:rgba(2,24,44,.82);opacity:0;visibility:hidden;cursor:zoom-out;transition:opacity .3s ease,visibility 0s .3s}
+#zoom.show{opacity:1;visibility:visible;transition:opacity .3s ease}
+#zoom .zbox{position:relative;display:grid;place-items:center;max-width:min(94vw,900px);max-height:90vh;border-radius:18px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.88);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#zoom.show .zbox{transform:none}
+#zoom img{display:block;max-width:min(94vw,900px);max-height:90vh;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none}
+#zoom .zemoji{font-size:8rem;width:min(80vw,420px);aspect-ratio:1;display:grid;place-items:center}
 .ptitle{font-size:1.7rem;font-weight:600;line-height:1.2}
 .pcat{font-size:.95rem;margin-top:4px}
 .pdesc{color:var(--muted);font-size:.9rem;margin-top:6px}
@@ -400,6 +412,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 </div>
 
 <!-- ============ PLAYER SCREEN ============ -->
+<div id="zoom" aria-hidden="true"><div class="zbox"></div></div>
+
 <div id="player" data-view="listen" aria-label="Player">
   <div class="fx" aria-hidden="true"></div>
 
@@ -416,7 +430,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
   <div class="pbody">
     <div class="pleft">
-      <div class="cover" id="pCover">🎧</div>
+      <div class="cover" id="pCover" role="button" tabindex="0" aria-label="View cover close up">🎧</div>
       <div>
         <div class="ptitle" id="pTitle">Select an episode</div>
         <div class="pcat" id="pCat"></div>
@@ -946,6 +960,27 @@ document.addEventListener("dragstart",   e => e.preventDefault());
   };
   sp.addEventListener("click", close);
   setTimeout(close, 7600);
+})();
+
+/* ---------- COVER CLOSE-UP: tap the player cover to see it big, tap anywhere to close ---------- */
+(function(){
+  const z = document.getElementById("zoom"), box = z.firstElementChild, pc = document.getElementById("pCover");
+  const open = () => {
+    if (current < 0) return;
+    const e = EPISODES[current], bg = gradient(e.cat);
+    box.style.background = bg;
+    box.innerHTML = `<div class="zemoji">${CATEGORIES[e.cat].emoji}</div><img src="${e.cover}" alt="" draggable="false" style="position:absolute;inset:0;margin:auto" onerror="this.remove()">`;
+    const img = box.querySelector("img");
+    // when the real picture loads, let it set the size (natural proportions) and hide the emoji
+    img.onload = () => { box.querySelector(".zemoji").style.display = "none"; img.style.position = "static"; };
+    z.classList.add("show"); z.setAttribute("aria-hidden", "false");
+  };
+  const close = () => { z.classList.remove("show"); z.setAttribute("aria-hidden", "true"); };
+  pc.addEventListener("click", open);
+  pc.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); open(); } });
+  z.addEventListener("click", close);
+  // capture phase: Escape closes the close-up first, without also closing the player
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && z.classList.contains("show")){ ev.stopImmediatePropagation(); close(); } }, true);
 })();
 
 /* ---------- GO! ---------- */
