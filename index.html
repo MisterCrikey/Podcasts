@@ -16,8 +16,8 @@
 <style>
 /* ==========================================================
    1. BASICS + THEME COLORS
-   --c1 light, --c2 main, --c3 deep. JS swaps c1/c2 per category
-   and everything fades into the new color.
+   --c1 is my light color, --c2 my main color, --c3 my deep color.
+   My JS swaps c1/c2 for each category and everything fades into the new color.
    ========================================================== */
 @property --c1{syntax:'<color>';inherits:true;initial-value:#c6f4ff}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#1aa6d8}
@@ -26,7 +26,7 @@
   --c3:color-mix(in srgb,var(--c2) 40%,#032038);
   --muted:rgba(255,255,255,.9);
   --bar:84px;
-  /* one tiny wave drawing, repeated sideways to make water. it tiles perfectly */
+  /* I drew one tiny wave and repeat it sideways to make water. It tiles perfectly */
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 40Q100 15 200 40T400 40V120H0Z' fill='rgba(255,255,255,0.10)'/%3E%3Cpath d='M0 40Q100 15 200 40T400 40' fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='2.5'/%3E%3Cpath d='M0 72Q100 52 200 72T400 72' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/%3E%3C/svg%3E");
   transition:--c1 .8s ease,--c2 .8s ease;
 }
@@ -40,16 +40,16 @@ body{
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
 svg{display:block;fill:currentColor}
-/* text shadow only where it matters (it's costly if it's on everything) */
+/* I only put text shadow where it matters, because it's costly on everything */
 h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 
 /* ==========================================================
-   2. SCENES (animated backgrounds), kept very light:
-   only transform + opacity animations, no filters, no blur.
+   2. SCENES (my animated backgrounds), kept very light:
+   I only animate transform + opacity, no filters, no blur.
    ========================================================== */
 .fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
 #player .fx{position:absolute}
-#player:not(.open) .fx,.in-player>.fx{display:none}     /* hidden backgrounds don't run = free battery */
+#player:not(.open) .fx,.in-player>.fx{display:none}     /* I hide backgrounds nobody can see, so they don't run = free battery */
 .fx::before{content:"";position:absolute;left:-20%;right:-20%;top:-32%;height:62%;z-index:1;border-radius:0 0 50% 50%/0 0 100% 100%;
   background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.02))}   /* the curved glass shine */
 .layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease}
@@ -105,7 +105,7 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 
 /* OCEAN (coral reefs + test): depth, rays from above, waves on top */
 .depth{inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12) 0,transparent 25%,rgba(0,25,70,.45) 100%)}
-.fx[data-scene="test"] .depth{background:linear-gradient(180deg,rgba(80,140,255,.15) 0,rgba(0,10,50,.4) 40%,rgba(0,5,30,.7) 100%)}   /* test = darker, deeper */
+.fx[data-scene="test"] .depth{background:linear-gradient(180deg,rgba(80,140,255,.15) 0,rgba(0,10,50,.4) 40%,rgba(0,5,30,.7) 100%)}   /* I made test darker and deeper */
 .orays{inset:-20% -10% 30%;transform-origin:50% 0;will-change:transform;
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.18) 0 28px,transparent 28px 96px);
   -webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);
@@ -114,8 +114,8 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .sw1{--tile:640px;top:-1%;animation-duration:30s;opacity:.5}
 
 
-/* MANGROVE: tinted murky water, stilt roots hanging in from above drifting slowly (two depths),
-   soft light shafts, and long faint current streaks. no bubbles here, calm on purpose */
+/* MANGROVE: I tinted the water murky, added stilt roots hanging in from above drifting slowly (two depths),
+   soft light shafts, and long faint current streaks. No bubbles here, I wanted it calm on purpose */
 .L-mang{background:linear-gradient(180deg,rgba(255,255,220,.10) 0,rgba(10,140,120,.18) 40%,rgba(3,60,60,.5) 100%)}
 .mroot{top:0;bottom:0;left:0;width:calc(100% + var(--tile));will-change:transform;background-repeat:repeat-x;background-position:0 0;
   -webkit-mask-image:linear-gradient(#000 55%,transparent 97%);mask-image:linear-gradient(#000 55%,transparent 97%);
@@ -130,7 +130,7 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .m2{top:48%;opacity:.22;--s:18s}
 .m3{top:74%;opacity:.18;--s:32s}
 
-/* BUBBLES (just a few) */
+/* BUBBLES (I only use a few) */
 .bubble{bottom:-140px;border-radius:50%;border:1px solid rgba(255,255,255,.55);will-change:transform;animation:rise linear infinite;
   background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9) 0 8%,rgba(255,255,255,.18) 40%,rgba(255,255,255,.06) 70%)}
 @keyframes rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),-130vh,0)}}
@@ -153,13 +153,13 @@ header h1{font-size:1.9rem;font-weight:600;margin-bottom:14px;letter-spacing:.2p
   background:linear-gradient(180deg,#fff,rgba(255,255,255,.78) 50%,rgba(255,255,255,.58) 50%,rgba(255,255,255,.88));
   box-shadow:0 0 14px var(--c1),0 3px 8px rgba(0,30,60,.3),inset 0 1px 0 #fff}
 
-section{margin-top:30px;content-visibility:auto;contain-intrinsic-size:auto 300px}   /* offscreen sections cost nothing */
+section{margin-top:30px;content-visibility:auto;contain-intrinsic-size:auto 300px}   /* sections off screen cost nothing */
 section h2{display:flex;align-items:baseline;gap:10px;font-size:1.35rem;font-weight:400;margin-bottom:16px;padding-bottom:8px;
   border-bottom:1px solid transparent;border-image:linear-gradient(90deg,rgba(255,255,255,.8),transparent) 1}
 section h2 small{font-size:.85rem;color:var(--muted);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px}
 
-/* glossy tile (no blur filter, the gradient does the glass look) */
+/* my glossy tile (no blur filter, the gradient does the glass look) */
 .card{--c3:color-mix(in srgb,var(--c2) 40%,#032038);--cc:var(--c2);position:relative;border-radius:18px;padding:12px;cursor:pointer;
   border:1px solid rgba(255,255,255,.75);
   background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.12) 55%,color-mix(in srgb,var(--cc) 60%,transparent));
@@ -236,7 +236,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .speed{font-size:.85rem;border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:5px 12px;min-width:52px;
   background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.18) 50%,rgba(0,40,80,.22) 50%,rgba(255,255,255,.18));
   box-shadow:0 2px 6px rgba(0,30,60,.3),inset 0 1px 0 #fffc}
-.mPlay,.miniProg{display:none}
+/* I wrote #bar in front so these win over .ib.big's display:flex. Without it the phone play button showed up on desktop too */
+#bar .mPlay,#bar .miniProg{display:none}
 
 /* ==========================================================
    6. PLAYER SCREEN + TRANSCRIPT
@@ -260,10 +261,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .pbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:56px;padding:12px 56px 32px;max-width:1300px;width:100%;margin:0 auto}
 .pleft{display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0}
 .pleft .cover{flex:none;width:min(100%,380px);height:auto;aspect-ratio:1/1;margin:0 auto;font-size:6rem;border-radius:18px;border-width:2px;box-shadow:0 14px 30px rgba(0,30,70,.45);cursor:zoom-in}
-.pleft .cover img{object-fit:contain;pointer-events:none}   /* whole picture always visible, never cropped or stretched */
+.pleft .cover img{object-fit:contain;pointer-events:none}   /* I want the whole picture always visible, never cropped or stretched */
 .pleft .cover::after{display:none}                           /* no gloss over the artwork */
 
-/* COVER CLOSE-UP (tap the cover in the player) */
+/* COVER CLOSE-UP (when I tap the cover in the player) */
 #zoom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
   background:rgba(2,24,44,.82);opacity:0;visibility:hidden;cursor:zoom-out;transition:opacity .3s ease,visibility 0s .3s}
 #zoom.show{opacity:1;visibility:visible;transition:opacity .3s ease}
@@ -281,8 +282,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .pleft .seekrow{max-width:none}
 .pleft .btns{justify-content:center;gap:16px;margin-top:6px}
 
-/* FIT TO SCREEN: the cover wrapper takes ALL the space left after the text and controls, and the cover is the biggest
-   square that fits inside it (container units). so on every pc/phone the cover is as large as possible, never cropped. */
+/* FIT TO SCREEN: I made the cover wrapper take ALL the space left after the text and controls, and the cover is the biggest
+   square that fits inside it (container units). So on every pc/phone the cover is as large as possible, never cropped. */
 .pbody{padding-bottom:max(22px,env(safe-area-inset-bottom));grid-template-columns:minmax(340px,540px) 1fr}
 .pleft{overflow-y:auto;overflow-x:hidden;gap:clamp(8px,1.8vh,16px);scrollbar-width:none;justify-content:flex-start}
 .pleft::-webkit-scrollbar{display:none}
@@ -291,7 +292,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .ptitle{font-size:clamp(1.25rem,3.2vh,1.75rem)}
 @media (max-height:760px){.pdesc{display:none}}
 
-/* bigger, easier controls in the player (sized from screen height so they still fit on short screens) */
+/* I made the controls in the player bigger and easier to tap (sized from screen height so they still fit on short screens) */
 .pleft .btns{gap:clamp(10px,2.4vw,20px);margin-top:4px}
 .pleft .ib{width:clamp(48px,7.2vh,62px);height:clamp(48px,7.2vh,62px)}
 .pleft .ib svg{width:clamp(24px,3.6vh,32px);height:clamp(24px,3.6vh,32px)}
@@ -310,7 +311,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   .pleft .btns{gap:clamp(8px,2.6vw,14px)}
 }
 
-/* transcript, lyrics style */
+/* my transcript, lyrics style */
 .pright{min-height:0;position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.55);
   background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 #lyrics{position:absolute;inset:0;overflow-y:auto;padding:38vh 34px;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -340,8 +341,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
   #bar{grid-template-columns:1fr auto;padding:0 12px env(safe-area-inset-bottom,0);height:calc(var(--bar) + env(safe-area-inset-bottom,0))}
   .ctr,.right{display:none}
-  .mPlay{display:flex;width:46px;height:46px}
-  .miniProg{display:block;position:absolute;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),#fff)}
+  #bar .mPlay{display:flex;width:46px;height:46px}
+  #bar .miniProg{display:block;position:absolute;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),#fff)}
 
   .tabs{display:flex}
   #player[data-view="listen"] .pright{display:none}
@@ -351,8 +352,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.fx *{animation:none!important}}
 
 /* ==========================================================
-   SPLASH: plays every time the site opens. tap anywhere to skip.
-   Pieces from each world drift past, then the title, studio line and tagline appear.
+   SPLASH: it plays every time my site opens. Tap anywhere to skip.
+   Pieces from each world drift past, then my title, studio line and tagline appear.
    ========================================================== */
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;color:#fff;cursor:pointer;
   background:radial-gradient(ellipse 80% 50% at 20% -5%,rgba(255,255,255,.75),transparent 60%),linear-gradient(170deg,#c6f4ff 0%,#1aa6d8 48%,#0a5c8a 100%);
@@ -374,7 +375,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .sp.ring{border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 18px rgba(255,255,255,.35)}
 
 .spbox{position:relative;z-index:2;text-align:center;padding:0 24px}
-/* glossy glass title */
+/* my glossy glass title (it's a div, not an h1, so the global h1 text-shadow can't smudge the gradient) */
 .sptitle{font-size:clamp(3.2rem,15vw,7.2rem);font-weight:600;letter-spacing:.02em;line-height:1;opacity:0;
   background:linear-gradient(180deg,#fff 0%,#e9fbff 45%,#8fdcf5 50%,#d9f8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 2px rgba(0,50,90,.55)) drop-shadow(0 0 22px rgba(255,255,255,.55));
@@ -392,7 +393,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .sphead{margin-top:26px;font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.04em;opacity:0;text-shadow:0 1px 3px rgba(0,30,60,.6);
   animation:spfade 1.4s ease 6.4s forwards}
 .sphead b{font-size:1.4em;vertical-align:-.1em;margin-right:8px;font-weight:400}
-#splash.wait *{animation-play-state:paused!important}   /* nothing moves until the sound starts */
+#splash.wait *{animation-play-state:paused!important}   /* I pause everything until the sound starts */
 .spgate{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;
   padding:16px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.9);font-size:1.15rem;font-weight:600;letter-spacing:.06em;color:#0a4466;
   text-shadow:0 1px 0 rgba(255,255,255,.8);
@@ -409,7 +410,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 }
 
 /* ==========================================================
-   CREDITS: button in the header opens a glass panel about the authors
+   CREDITS: a button opens a glass panel about the authors of each episode
    ========================================================== */
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .pleft .credbtn{align-self:center;width:auto;padding:6px 16px;font-size:.85rem;font-weight:500}
@@ -445,7 +446,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 <body>
 <div id="splash" class="wait" aria-label="Glorbic. A Grade 4 Investigation production. Sharing The Planet.">
   <div class="spbox">
-    <h1 class="sptitle">Glorbic</h1>
+    <div class="sptitle">Glorbic</div>
     <div class="spstudio">A Grade 4 Investigation production</div>
     <i class="spline"></i>
     <div class="sptag">Sharing The Planet</div>
@@ -493,7 +494,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <button class="ib big mPlay" data-act="toggle" data-ic="play" aria-label="Play or pause"></button>
 </div>
 
-<!-- ============ PLAYER SCREEN ============ -->
+<!-- ============ CREDITS PANEL ============ -->
 <div id="credits" aria-hidden="true" role="dialog" aria-label="Credits">
   <div class="cpanel">
     <button class="ib cclose" id="closeCredits" data-ic="down" aria-label="Close credits" type="button"></button>
@@ -505,6 +506,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
 <div id="zoom" aria-hidden="true"><div class="zbox"></div></div>
 
+<!-- ============ PLAYER SCREEN ============ -->
 <div id="player" data-view="listen" aria-label="Player">
   <div class="fx" aria-hidden="true"></div>
 
@@ -551,11 +553,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 <script>
 /* ==========================================================
    A. CATEGORIES
-   Here buddy: emoji, name and colors of each category.
-   color = main tone, light = the lighter tone next to it.
+   This is where I set the emoji, name and colors of each category.
+   color = my main tone, light = the lighter tone next to it.
    ========================================================== */
 const CATEGORIES = {
-  test:      { emoji:"🧪", label:"Test",        color:"#0a2a63", light:"#3b7fd0" },   // dark blue ocean. temporary, delete this line (and the test episode) when you're done
+  test:      { emoji:"🧪", label:"Test",        color:"#0a2a63", light:"#3b7fd0" },   // dark blue ocean. It's temporary, I'll delete this line (and the test episode) when I'm done
   glaciers:  { emoji:"🧊", label:"Glaciers",    color:"#1a8fd1", light:"#a8e8ff" },
   beaches:   { emoji:"🏖️", label:"Beaches",     color:"#f09a2c", light:"#ffe3a8" },
   mangroves: { emoji:"🌿", label:"Mangroves",   color:"#12a3a0", light:"#a0f0e0" },
@@ -565,53 +567,53 @@ const CATEGORIES = {
 
 /* ==========================================================
    B. EPISODES
-   The part you'll actually edit. One line = one podcast.
-   Files go in the covers / audio / transcripts folders.
+   This is the part I edit the most. One line = one podcast.
+   I put the files in the covers / audio / transcripts folders.
    ========================================================== */
 const EPISODES = [
-  // test (temporary, remove when you're done testing)
-  { cat:"test", title:"Test podcast", desc:"Just checking how everything looks", learners:"Mr.Lucas", cover:"covers/testcover.png", audio:"audio/testaudio.mp3", vtt:"transcripts/testaudio.vtt" },
+  // test (temporary, I'll remove it when I'm done testing)
+  { cat:"test", title:"Test podcast", desc:"A quick test to check how everything looks and sounds.", learners:"Mr. Lucas", cover:"covers/testcover.png", audio:"audio/testaudio.mp3", vtt:"transcripts/testaudio.vtt" },
   // glaciers (5)
-  { cat:"glaciers",  title:"Episode title", desc:"Short description", learners:"", cover:"covers/glaciers-1.jpg",  audio:"audio/glaciers-1.mp3",  vtt:"transcripts/glaciers-1.vtt" },
-  { cat:"glaciers",  title:"Episode title", desc:"Short description", learners:"", cover:"covers/glaciers-2.jpg",  audio:"audio/glaciers-2.mp3",  vtt:"transcripts/glaciers-2.vtt" },
-  { cat:"glaciers",  title:"Episode title", desc:"Short description", learners:"", cover:"covers/glaciers-3.jpg",  audio:"audio/glaciers-3.mp3",  vtt:"transcripts/glaciers-3.vtt" },
-  { cat:"glaciers",  title:"Episode title", desc:"Short description", learners:"", cover:"covers/glaciers-4.jpg",  audio:"audio/glaciers-4.mp3",  vtt:"transcripts/glaciers-4.vtt" },
-  { cat:"glaciers",  title:"Episode title", desc:"Short description", learners:"", cover:"covers/glaciers-5.jpg",  audio:"audio/glaciers-5.mp3",  vtt:"transcripts/glaciers-5.vtt" },
+  { cat:"glaciers",  title:"Icey Zone", desc:"Step into the frozen world of glaciers with the Icey Zone crew.", learners:"Joe, Juan, Gabi T., Naomi", cover:"covers/iceyzone.jpg",  audio:"audio/iceyzone.mp3",  vtt:"transcripts/iceyzone.vtt" },
+  { cat:"glaciers",  title:"AVMZ Explorers", desc:"Four explorers go looking for the secrets of ice and snow.", learners:"Ziva, Valentina G, Aurora, Mizuki", cover:"covers/avmz.jpg",  audio:"audio/avmz.mp3",  vtt:"transcripts/avmz.vtt" },
+  { cat:"glaciers",  title:"The Meltdown", desc:"Why are glaciers melting, and what can we do about it?", learners:"Murilo, Samuel, Angelina, Liz R.", cover:"covers/meltdown.jpg",  audio:"audio/meltdown.mp3",  vtt:"transcripts/meltdown.vtt" },
+  { cat:"glaciers",  title:"Falumasol", desc:"The Falumasol team shares what they learned about life on ice.", learners:"Giovanna, Clarice, Lola, Manuela", cover:"covers/falumasol.jpg",  audio:"audio/falumasol.mp3",  vtt:"transcripts/falumasol.vtt" },
+  { cat:"glaciers",  title:"Save Penguins", desc:"Penguins need our help! Find out how we can protect them.", learners:"Catharina, Rafaela, Júlia, Helena N", cover:"covers/savepenguins.jpg",  audio:"audio/savepenguins.mp3",  vtt:"transcripts/savepenguins.vtt" },
   // forests (3)
-  { cat:"forests",   title:"Episode title", desc:"Short description", learners:"", cover:"covers/forests-1.jpg",   audio:"audio/forests-1.mp3",   vtt:"transcripts/forests-1.vtt" },
-  { cat:"forests",   title:"Episode title", desc:"Short description", learners:"", cover:"covers/forests-2.jpg",   audio:"audio/forests-2.mp3",   vtt:"transcripts/forests-2.vtt" },
-  { cat:"forests",   title:"Episode title", desc:"Short description", learners:"", cover:"covers/forests-3.jpg",   audio:"audio/forests-3.mp3",   vtt:"transcripts/forests-3.vtt" },
+  { cat:"forests",   title:"The Keepers", desc:"Meet the keepers who look after the forest and its animals.", learners:"Christian, Santiago, Valentina M, Bella", cover:"covers/keepers.jpg",   audio:"audio/keepers.mp3",   vtt:"transcripts/keepers.vtt" },
+  { cat:"forests",   title:"Four Good Guys", desc:"Four friends on a mission to explore and protect the trees.", learners:"Fabrizio, J. Paulo, Lucas G, Lucas M", cover:"covers/fgg.jpg",   audio:"audio/fgg.mp3",   vtt:"transcripts/fgg.vtt" },
+  { cat:"forests",   title:"The Meme Zone", desc:"Real forest facts with a funny twist.", learners:"Pedro, J. Pedro, Mariana, Liz L, Luiza", cover:"covers/memezone.jpg",   audio:"audio/memezone.mp3",   vtt:"transcripts/memezone.vtt" },
   // beaches (2)
-  { cat:"beaches",   title:"Episode title", desc:"Short description", learners:"", cover:"covers/beaches-1.jpg",   audio:"audio/beaches-1.mp3",   vtt:"transcripts/beaches-1.vtt" },
-  { cat:"beaches",   title:"Episode title", desc:"Short description", learners:"", cover:"covers/beaches-2.jpg",   audio:"audio/beaches-2.mp3",   vtt:"transcripts/beaches-2.vtt" },
+  { cat:"beaches",   title:"Bertiogers", desc:"A day at the beach, and how we can keep the coast clean.", learners:"Helena G, Gabriela C, Carolina, Chloe, Antonella", cover:"covers/bertiogers.jpg",   audio:"audio/bertiogers.mp3",   vtt:"transcripts/bertiogers.vtt" },
+  { cat:"beaches",   title:"Beach Zone", desc:"Sun, sand and waves: what makes beaches so special?", learners:"Maya, Maria C, Martina, Beatriz, Valentina L", cover:"covers/beaches-2.jpg",   audio:"audio/beaches-2.mp3",   vtt:"transcripts/beaches-2.vtt" },
   // coral reefs (2)
-  { cat:"coral",     title:"Episode title", desc:"Short description", learners:"", cover:"covers/coral-1.jpg",     audio:"audio/coral-1.mp3",     vtt:"transcripts/coral-1.vtt" },
-  { cat:"coral",     title:"Episode title", desc:"Short description", learners:"", cover:"covers/coral-2.jpg",     audio:"audio/coral-2.mp3",     vtt:"transcripts/coral-2.vtt" },
+  { cat:"coral",     title:"Sushi Dogs", desc:"Dive into the colorful world of coral reefs.", learners:"Antonio, Francisco, Anita, Olivia", cover:"covers/sushidogs.jpg",     audio:"audio/sushidogs.mp3",     vtt:"transcripts/sushidogs.vtt" },
+  { cat:"coral",     title:"Tough Ducks", desc:"Why do coral reefs matter? The Tough Ducks swim down to find out.", learners:"Gustavo, Hugo, Alice, Victoria C, Maria F", cover:"covers/toughducks.jpg",     audio:"audio/toughducks.mp3",     vtt:"transcripts/toughducks.vtt" },
   // mangroves (1)
-  { cat:"mangroves", title:"Episode title", desc:"Short description", learners:"", cover:"covers/mangroves-1.jpg", audio:"audio/mangroves-1.mp3", vtt:"transcripts/mangroves-1.vtt" }
+  { cat:"mangroves", title:"The Fantastic Mega Minds", desc:"Wade into the mangroves, where trees grow right in the water.", learners:"Luisa, Victoria G, Bo, Theo, Jacques", cover:"covers/megaminds.jpg",   audio:"audio/megaminds.mp3",   vtt:"transcripts/megaminds.vtt" }
 ];
 
-/* Open the full player screen when someone taps an episode?
+/* Do I want the full player screen to open when someone taps an episode?
    true = yes, false = only the little bar at the bottom shows up */
 const OPEN_PLAYER_ON_CLICK = true;
 
 
 /* ==========================================================
-   C. EVERYTHING BELOW IS THE ENGINE
-   Don't touch unless you're feeling brave :)
+   C. EVERYTHING BELOW IS MY ENGINE
+   I don't touch it unless I really need to :)
    ========================================================== */
 
-/* ---------- little helpers ---------- */
+/* ---------- my little helpers ---------- */
 const $  = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const fmt = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-/* weaker phones get even fewer decorations */
+/* I give weaker phones even fewer decorations */
 const LITE = matchMedia("(max-width:860px)").matches || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 
-/* icons, all svg so they stay centered everywhere */
+/* my icons, all svg so they stay centered everywhere */
 const ICONS = {
   play:   '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
   pause:  '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
@@ -623,20 +625,21 @@ const ICONS = {
 const setIcon = (el, name) => el.innerHTML = ICONS[name];
 $$("[data-ic]").forEach(el => setIcon(el, el.dataset.ic));
 
-/* ---------- state ---------- */
-const audio = new Audio();      // lives outside the page on purpose, so there's no native "download" menu
+/* ---------- my state ---------- */
+const audio = new Audio();      // I keep it outside the page on purpose, so there's no native "download" menu
 audio.preload = "metadata";
 
-let current = -1;               // episode that's loaded
-let filter = "all";             // selected category chip
+let current = -1;               // the episode that's loaded
+let filter = "all";             // the selected category chip
 let playerOpen = false;
-let lines = [], lineEls = [];   // transcript data + its elements
+let lines = [], lineEls = [];   // my transcript data + its elements
 let activeLine = -1;
 let userScrolledAt = 0;
+let lastShown = -1;             // last second I wrote on screen
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 let speedI = 0;
 
-/* grab the elements we touch all the time once, so we don't search the page 4 times a second */
+/* I grab the elements I touch all the time once, so I don't search the page 4 times a second */
 const ui = {
   lyrics: $("#lyrics"), player: $("#player"), miniProg: $("#miniProg"),
   tcur: $$(".tcur"), tdur: $$(".tdur"), seeks: $$(".seek"), toggles: $$('[data-act="toggle"]'), speeds: $$(".speed")
@@ -666,7 +669,7 @@ function applyTheme(key){
 }
 
 /* each layer says in data-in how visible it is per category ("all:.4 forests:1").
-   not listed = hidden and not running at all */
+   If a category isn't listed, the layer is hidden and not running at all */
 function setScene(key){
   const scene = CATEGORIES[key] ? key : "all";
   $$(".fx").forEach(fx => {
@@ -681,7 +684,7 @@ function setScene(key){
   });
 }
 
-/* ---------- building the scenes (only a handful of elements each) ---------- */
+/* ---------- building my scenes (only a handful of elements each) ---------- */
 const FX_HTML = `
   <div class="layer L-glow"   data-in="all:.7 beaches:1"><i class="sunglow"></i></div>
   <div class="layer L-rays"   data-in="beaches:1"><i class="sunrays"></i></div>
@@ -692,8 +695,8 @@ const FX_HTML = `
   <div class="layer L-ocean"  data-in="coral:1 test:1"><i class="depth"></i><i class="orays"></i><i class="sw sw1"></i></div>
   <div class="layer L-bub"    data-in="all:1 coral:1 test:1"></div>`;
 
-/* leaf texture: soft leaf shapes in a tile. each leaf is drawn 9 times (shifted a tile) so the
-   edges match and there's no seam. random every load */
+/* leaf texture: I draw soft leaf shapes in a tile. Each leaf is drawn 9 times (shifted a tile) so the
+   edges match and there's no seam. It's random every load */
 function leafTile(size, n, colors){
   let g = "";
   for (let i = 0; i < n; i++){
@@ -706,7 +709,7 @@ function leafTile(size, n, colors){
   return `--tile:${size}px;background-size:${size}px ${size}px;background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-/* glacier extras: snow flakes drifting sideways with the wind + a few twinkles */
+/* my glacier extras: snow flakes drifting sideways with the wind + a few twinkles */
 function iceHTML(){
   let html = "";
   for (let i = 0; i < (LITE ? 7 : 13); i++){
@@ -728,7 +731,7 @@ function bubblesHTML(){
   return html;
 }
 
-/* mangrove roots: curvy stilt roots hanging from the top, each drawn 3 times (shifted a tile) so it loops with no seam */
+/* my mangrove roots: curvy stilt roots hanging from the top, each drawn 3 times (shifted a tile) so it loops with no seam */
 function rootTile(w, h, n, wid, col, hi){
   let g = "";
   for (let i = 0; i < n; i++){
@@ -757,7 +760,7 @@ function makeFx(){
   const tex2 = leafTile(200, 6, ["rgba(140,230,110,.2)", "rgba(40,140,60,.28)", "rgba(210,255,170,.14)"]);
   const rootFar  = rootTile(520, 760, 4, 5, "rgba(8,55,48,.55)", "rgba(180,220,170,.12)");
   const rootNear = rootTile(760, 900, 3, 11, "rgba(38,22,10,.5)", "rgba(210,170,100,.2)");
-  const ice = iceHTML(), bub = bubblesHTML();          // made once, used by both backgrounds
+  const ice = iceHTML(), bub = bubblesHTML();          // I make these once and use them in both backgrounds
 
   $$(".fx").forEach(fx => {
     fx.innerHTML = FX_HTML;
@@ -802,7 +805,7 @@ function renderTiles(){
   }).join("");
 }
 
-/* one listener for all the tiles and one for all the chips (lighter than one per tile) */
+/* I use one listener for all the tiles and one for all the chips (lighter than one per tile) */
 $("#lists").addEventListener("click", ev => {
   const card = ev.target.closest(".card");
   if (card) load(+card.dataset.i, true, OPEN_PLAYER_ON_CLICK);
@@ -836,6 +839,18 @@ function load(i, play, openScreen){
   audio.src = e.audio;
   audio.playbackRate = SPEEDS[speedI];
 
+  /* I reset the time and progress bar so the old episode's numbers don't stay on screen */
+  ui.tcur.forEach(s => s.textContent = "0:00");
+  ui.tdur.forEach(s => s.textContent = "0:00");
+  ui.seeks.forEach(r => { r.value = 0; r.style.setProperty("--pct", "0%"); });
+  ui.miniProg.style.transform = "scaleX(0)";
+  lastShown = -1;
+
+  /* title and cover on the phone's lock screen */
+  if ("mediaSession" in navigator && window.MediaMetadata){
+    navigator.mediaSession.metadata = new MediaMetadata({ title:e.title, artist:"Glorbic", album:c.label, artwork:[{ src:e.cover }] });
+  }
+
   $("#mCover").style.background = $("#pCover").style.background = gradient(e.cat);
   $("#mCover").innerHTML = $("#pCover").innerHTML = coverHTML(e);
   $("#mTitle").textContent = $("#pTitle").textContent = e.title;
@@ -848,7 +863,7 @@ function load(i, play, openScreen){
   loadTranscript(e);
 
   if (play) audio.play().catch(err => {
-    if (err.name === "NotAllowedError") toast("Press the play button to start");   // real file problems are caught in audio.onerror
+    if (err.name === "NotAllowedError") toast("Press the play button to start");   // I catch real file problems in audio.onerror
   });
   if (openScreen) openPlayer();
 }
@@ -858,22 +873,25 @@ function load(i, play, openScreen){
    TRANSCRIPT (spotify lyrics style)
    ========================================================== */
 async function loadTranscript(e){
+  const token = loadTranscript.t = (loadTranscript.t || 0) + 1;   // if I switch episodes fast, only the newest answer counts
   lines = []; lineEls = []; activeLine = -1;
   ui.lyrics.innerHTML = '<p class="msg">Loading transcript…</p>';
 
   try{
     const res = await fetch(e.vtt);
     if (!res.ok) throw new Error("no file");
-    lines = parseVTT(await res.text());
-    if (!lines.length) throw new Error("empty file");
+    const parsed = parseVTT(await res.text());
+    if (token !== loadTranscript.t) return;           // an older request finished late, I ignore it
+    if (!parsed.length) throw new Error("empty file");
 
+    lines = parsed;
     ui.lyrics.innerHTML = lines.map((l, k) => `<button class="line" data-k="${k}">${esc(l.text)}</button>`).join("");
     lineEls = [...ui.lyrics.children];
   } catch (_){
-    ui.lyrics.innerHTML = '<p class="msg">Transcript coming soon.</p>';
+    if (token === loadTranscript.t) ui.lyrics.innerHTML = '<p class="msg">Transcript coming soon.</p>';
   }
 }
-ui.lyrics.addEventListener("click", ev => {            // tap a line = jump to it
+ui.lyrics.addEventListener("click", ev => {            // when I tap a line, it jumps to it
   const b = ev.target.closest(".line"); if (!b) return;
   audio.currentTime = lines[+b.dataset.k].t;
   userScrolledAt = 0;
@@ -897,7 +915,7 @@ function parseVTT(raw){
   return out;
 }
 
-/* light up the right line. binary search + only touches the lines that changed */
+/* I light up the right line. Binary search, and I only touch the lines that changed */
 function syncTranscript(){
   if (!lines.length) return;
   const t = audio.currentTime + .15;
@@ -915,7 +933,7 @@ function syncTranscript(){
   centerLine();
 }
 function centerLine(force){
-  if (!force && Date.now() - userScrolledAt < 3000) return;      // person is scrolling, leave them alone
+  if (!force && Date.now() - userScrolledAt < 3000) return;      // if I'm scrolling, I leave it alone
   const el = lineEls[activeLine], box = ui.lyrics;
   if (!el || !box.clientHeight) return;
   box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2, behavior: "smooth" });
@@ -924,8 +942,8 @@ function centerLine(force){
 
 /* ==========================================================
    PLAYER SCREEN + THE BACK BUTTON
-   Opening the player adds a history step, so the phone's back
-   button closes it instead of leaving the site. Same for categories.
+   When I open the player I add a history step, so the phone's back
+   button closes it instead of leaving my site. Same for categories.
    ========================================================== */
 function openPlayer(){
   if (current < 0 || playerOpen) return;
@@ -933,7 +951,7 @@ function openPlayer(){
   history.pushState({ k:filter, p:1 }, "");
   applyTheme(EPISODES[current].cat);
   ui.player.classList.add("open");
-  setTimeout(() => { if (playerOpen) document.body.classList.add("in-player"); }, 350);   // home background sleeps while covered
+  setTimeout(() => { if (playerOpen) document.body.classList.add("in-player"); }, 350);   // the home background sleeps while the player covers it
   setTimeout(() => centerLine(true), 350);
 }
 function hidePlayer(){
@@ -966,7 +984,7 @@ $$(".tabs button").forEach(b => b.onclick = () => {
 
 
 /* ==========================================================
-   BUTTONS (bar and player share these)
+   BUTTONS (the bar and the player share these)
    ========================================================== */
 const actions = {
   toggle: () => { if (current < 0) return load(0, true, OPEN_PLAYER_ON_CLICK); audio.paused ? audio.play().catch(() => {}) : audio.pause(); },
@@ -990,7 +1008,7 @@ ui.seeks.forEach(r => r.oninput = () => { if (audio.duration) audio.currentTime 
 audio.onplay  = () => ui.toggles.forEach(b => setIcon(b, "pause"));
 audio.onpause = () => ui.toggles.forEach(b => setIcon(b, "play"));
 
-// here buddy: this says what's REALLY wrong with the audio file instead of guessing
+// I wrote this so it tells me what's REALLY wrong with the audio file instead of guessing
 audio.onerror = () => {
   const path = EPISODES[current] ? EPISODES[current].audio : "";
   const code = audio.error ? audio.error.code : 0;
@@ -998,21 +1016,23 @@ audio.onerror = () => {
   else if (code === 3) toast("The audio file seems damaged: " + path);
   else if (code === 2) toast("Network problem loading " + path + ". Try again.");
 };
-audio.onended = () => { if (current < EPISODES.length - 1) load(current + 1, true); };   // autoplay next one
+audio.onended = () => { if (current < EPISODES.length - 1) load(current + 1, true); };   // it autoplays the next one
 audio.onloadedmetadata = () => ui.tdur.forEach(s => s.textContent = fmt(audio.duration));
 
-let lastShown = -1;
 audio.ontimeupdate = () => {
   const sec = Math.floor(audio.currentTime);
   const pct = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
-  if (sec !== lastShown){ lastShown = sec; ui.tcur.forEach(s => s.textContent = fmt(sec)); }      // text only when the second changes
-  ui.seeks.forEach(r => { r.value = pct; r.style.setProperty("--pct", pct + "%"); });
+  if (sec !== lastShown){ lastShown = sec; ui.tcur.forEach(s => s.textContent = fmt(sec)); }      // I only change the text when the second changes
+  ui.seeks.forEach(r => {
+    if (r.matches(":active")) return;                   // while I'm dragging the slider, I don't fight it
+    r.value = pct; r.style.setProperty("--pct", pct + "%");
+  });
   ui.miniProg.style.transform = `scaleX(${pct / 100})`;
   syncTranscript();
 };
 
 
-/* ---------- extras: lock screen controls + "no saving" stuff ---------- */
+/* ---------- my extras: lock screen controls + "no saving" stuff ---------- */
 if ("mediaSession" in navigator){
   const ms = navigator.mediaSession;
   ms.setActionHandler("play",  () => audio.play());
@@ -1020,13 +1040,13 @@ if ("mediaSession" in navigator){
   ms.setActionHandler("previoustrack", actions.prev);
   ms.setActionHandler("nexttrack", actions.next);
 }
-// honest note: this only stops casual saving, not someone who really knows what they're doing
+// honest note to myself: this only stops casual saving, not someone who really knows what they're doing
 document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("dragstart",   e => e.preventDefault());
 
 
 
-/* ---------- SPLASH: drifting pieces from every world, then title, studio, tagline ---------- */
+/* ---------- SPLASH: pieces drifting in from every world, then my title, studio line and tagline ---------- */
 (function(){
   const sp = document.getElementById("splash");
   if (!sp) return;
@@ -1042,10 +1062,10 @@ document.addEventListener("dragstart",   e => e.preventDefault());
     h += `<i class="sp ${k}" style="${size}left:0;top:0;--x0:${x0}vw;--x1:${x1}vw;--y0:${y0}vh;--y1:${y1}vh;--r0:${rnd(-30, 30) | 0}deg;--r1:${rnd(-60, 60) | 0}deg;--o:${rnd(.5, .95).toFixed(2)};--d:${rnd(4.5, 7.5).toFixed(1)}s;--w:${rnd(0, 2.2).toFixed(1)}s"></i>`;
   }
   sp.insertAdjacentHTML("afterbegin", h);
-  /* SPLASH SOUND: always plays. browsers only allow sound after a touch/click, so:
-     1) we try to play right away (works when the browser allows it), and the splash starts with the sound;
+  /* MY SPLASH SOUND: it always plays. Browsers only allow sound after a touch/click, so:
+     1) I try to play right away (works when the browser allows it), and the splash starts with the sound;
      2) if the browser blocks it, the splash waits behind a glossy "Tap to enter" button, and the tap starts
-        the sound AND the animation together. so the sound is never skipped.
+        the sound AND the animation together. That way the sound is never skipped.
      file: audio/splash.mp3 */
   const SPLASH_SOUND = "audio/splash.mp3";
   const gate = document.getElementById("spGate");
@@ -1059,14 +1079,14 @@ document.addEventListener("dragstart",   e => e.preventDefault());
     const fade = setInterval(() => { snd.volume = Math.max(0, snd.volume - .08); if (snd.volume <= 0){ snd.pause(); clearInterval(fade); } }, 90);
     setTimeout(() => sp.remove(), 1000);
   };
-  const begin = () => {                    // sound is going: let the animation run
+  const begin = () => {                    // the sound is going, so I let the animation run
     if (started) return; started = true;
     sp.classList.remove("wait");
     setTimeout(close, 9800);
   };
   const tryPlay = () => snd.play().then(begin);
 
-  snd.onerror = begin;                      // file missing: still show the splash, just silent
+  snd.onerror = begin;                      // if the file is missing, I still show the splash, just silent
   tryPlay().catch(() => { if (!started) sp.classList.add("blocked"); });
 
   sp.addEventListener("click", () => {
@@ -1074,11 +1094,11 @@ document.addEventListener("dragstart",   e => e.preventDefault());
       tryPlay().catch(begin);               // the tap is the permission the browser wanted
       return;
     }
-    close();                                // after it has started, a tap skips it
+    close();                                // once it has started, a tap skips it
   });
 })();
 
-/* ---------- COVER CLOSE-UP: tap the player cover to see it big, tap anywhere to close ---------- */
+/* ---------- COVER CLOSE-UP: I tap the player cover to see it big, and tap anywhere to close ---------- */
 (function(){
   const z = document.getElementById("zoom"), box = z.firstElementChild, pc = document.getElementById("pCover");
   const open = () => {
@@ -1087,7 +1107,7 @@ document.addEventListener("dragstart",   e => e.preventDefault());
     box.style.background = bg;
     box.innerHTML = `<div class="zemoji">${CATEGORIES[e.cat].emoji}</div><img src="${e.cover}" alt="" draggable="false" style="position:absolute;inset:0;margin:auto" onerror="this.remove()">`;
     const img = box.querySelector("img");
-    // when the real picture loads, let it set the size (natural proportions) and hide the emoji
+    // when the real picture loads, I let it set the size (natural proportions) and hide the emoji
     img.onload = () => { box.querySelector(".zemoji").style.display = "none"; img.style.position = "static"; };
     z.classList.add("show"); z.setAttribute("aria-hidden", "false");
   };
@@ -1100,8 +1120,8 @@ document.addEventListener("dragstart",   e => e.preventDefault());
 })();
 
 /* ---------- CREDITS (per episode) ----------
-   uses the "learners" text of each episode. write names separated by commas.
-   add a role in brackets if you want:  learners:"Maria (Narrator), João (Writer), Ana"  */
+   I use the "learners" text of each episode. I write names separated by commas.
+   I can add a role in brackets if I want:  learners:"Maria (Narrator), João (Writer), Ana"  */
 (function(){
   const box = document.getElementById("credits"), list = $("#cList"), ep = $("#cEp");
   const open = () => {
