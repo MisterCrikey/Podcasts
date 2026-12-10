@@ -1082,7 +1082,14 @@ document.addEventListener("dragstart",   e => e.preventDefault());
   const begin = () => {                    // the sound is going, so I let the animation run
     if (started) return; started = true;
     sp.classList.remove("wait");
-    setTimeout(close, 9800);
+    /* the splash lasts exactly as long as the sound: it closes when the audio ends.
+       If the audio file is missing/broken, I fall back to 9.8 seconds. */
+    if (snd.error || !isFinite(snd.duration) || snd.duration <= 0){
+      setTimeout(close, 9800);
+    } else {
+      snd.addEventListener("ended", close, { once:true });
+      setTimeout(close, snd.duration * 1000 + 1500);   // safety net in case "ended" never fires
+    }
   };
   const tryPlay = () => snd.play().then(begin);
 
