@@ -105,7 +105,6 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 
 /* OCEAN (coral reefs + test): depth, rays from above, waves on top */
 .depth{inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12) 0,transparent 25%,rgba(0,25,70,.45) 100%)}
-.fx[data-scene="test"] .depth{background:linear-gradient(180deg,rgba(80,140,255,.15) 0,rgba(0,10,50,.4) 40%,rgba(0,5,30,.7) 100%)}   /* I made test darker and deeper */
 .orays{inset:-20% -10% 30%;transform-origin:50% 0;will-change:transform;
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.18) 0 28px,transparent 28px 96px);
   -webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);
@@ -129,6 +128,36 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .m1{top:22%;opacity:.28;--s:26s}
 .m2{top:48%;opacity:.22;--s:18s}
 .m3{top:74%;opacity:.18;--s:32s}
+
+/* SQUISHY ZONE SHORE (the "test" category): calm blue sky, shallow turquoise sea, wet sand.
+   Two waves slide up the sand and slowly pull back, sunlight pulses softly and little glints twinkle on the water.
+   Everything only moves with transform + opacity. */
+.sh-sky{inset:0;background:linear-gradient(180deg,#0e2670 0%,#1b4a9e 28%,#3f7cc6 44%,#79b3e0 47%)}
+.sh-glow{animation:shglow 9s ease-in-out infinite alternate;transform-origin:86% 0}
+@keyframes shglow{from{opacity:.65;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+.sh-rays{opacity:.55}
+.sh-ground{position:absolute;left:0;right:0;top:46%;bottom:0;overflow:hidden}
+.sh-sand{inset:0;background:linear-gradient(180deg,#a89270 0%,#8a7656 30%,#5a4a36 70%,#2f2619 100%)}
+.wet{left:0;right:0;top:20%;height:45%;background:linear-gradient(180deg,rgba(25,20,14,0),rgba(25,20,14,.38) 30%,rgba(25,20,14,0));animation:shwet 11s ease-in-out infinite}
+@keyframes shwet{0%,38%{opacity:.2}60%,80%{opacity:1}100%{opacity:.2}}
+.sh-sea{position:absolute;left:0;right:0;top:0;height:24%;overflow:hidden;background:linear-gradient(180deg,#2d78ab,#46a9c0 70%,#62c4c8)}
+.shs1{--tile:420px;top:10%;opacity:.45;animation-duration:38s}
+.shs2{--tile:300px;top:55%;opacity:.3;animation-duration:26s;animation-direction:reverse}
+.sh-sheen{top:0;bottom:0;left:-40%;width:40%;will-change:transform;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:shsheen 16s ease-in-out infinite}
+@keyframes shsheen{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(350%) skewX(-20deg)}}
+.glint{height:2px;border-radius:2px;background:rgba(255,255,255,.95);box-shadow:0 0 6px 1px rgba(255,255,255,.8);opacity:0;animation:shglint 3s ease-in-out infinite}
+@keyframes shglint{0%,100%{opacity:0;transform:scaleX(.3)}50%{opacity:.9;transform:scaleX(1)}}
+.tide{--reach:80%;left:-5%;width:110%;top:-16%;height:40%;will-change:transform;border-radius:0 0 50% 50%/0 0 26px 26px;
+  background:linear-gradient(180deg,rgba(70,170,195,0) 0,rgba(70,170,195,0) 45%,rgba(90,195,205,.55) 80%,rgba(120,215,215,.7) 100%);
+  box-shadow:0 3px 6px rgba(255,255,255,.3);animation:shtide 11s infinite}
+.tide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;border-radius:0 0 50% 50%/0 0 26px 26px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
+.tide2{--reach:55%;opacity:.7;animation-duration:17s;animation-delay:-7s}
+@keyframes shtide{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+  38%{transform:translateY(var(--reach));animation-timing-function:ease-in-out}
+  52%{transform:translateY(var(--reach));animation-timing-function:ease-in-out}
+  100%{transform:translateY(0)}}
 
 /* BUBBLES (I only use a few) */
 .bubble{bottom:-140px;border-radius:50%;border:1px solid rgba(255,255,255,.55);will-change:transform;animation:rise linear infinite;
@@ -557,7 +586,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
    color = my main tone, light = the lighter tone next to it.
    ========================================================== */
 const CATEGORIES = {
-  test:      { emoji:"🎙️", label:"Podcast Template",        color:"#0a2a63", light:"#3b7fd0" },   // dark blue ocean. It's temporary, I'll delete this line (and the test episode) when I'm done
+  test:      { emoji:"🎙️", label:"Podcast Template",        color:"#1b4f9c", light:"#7fb6e8" },   // calm shore (Bertioga beach). It's temporary, I'll delete this line (and the test episode) when I'm done
   glaciers:  { emoji:"🧊", label:"Glaciers",    color:"#1a8fd1", light:"#a8e8ff" },
   beaches:   { emoji:"🏖️", label:"Beaches",     color:"#f09a2c", light:"#ffe3a8" },
   mangroves: { emoji:"🌿", label:"Mangroves",   color:"#12a3a0", light:"#a0f0e0" },
@@ -692,8 +721,9 @@ const FX_HTML = `
   <div class="layer L-ice"    data-in="all:.4 glaciers:1"><i class="frost"></i><i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i><i class="gust"></i></div>
   <div class="layer L-river"  data-in="all:.4"><i class="rv rv1"></i><i class="rv rv2"></i></div>
   <div class="layer L-mang"   data-in="mangroves:1"><i class="mrays"></i><i class="mroot mr-far"></i><i class="mroot mr-near"></i><i class="wind m1"></i><i class="wind m2"></i><i class="wind m3"></i></div>
-  <div class="layer L-ocean"  data-in="coral:1 test:1"><i class="depth"></i><i class="orays"></i><i class="sw sw1"></i></div>
-  <div class="layer L-bub"    data-in="all:1 coral:1 test:1"></div>`;
+  <div class="layer L-ocean"  data-in="coral:1"><i class="depth"></i><i class="orays"></i><i class="sw sw1"></i></div>
+  <div class="layer L-bub"    data-in="all:1 coral:1"></div>
+  <div class="layer L-shore" data-in="test:1"><i class="sh-sky"></i><i class="sunglow sh-glow"></i><i class="sunrays sh-rays"></i><div class="sh-ground"><i class="sh-sand"></i><i class="wet"></i><i class="tide tide2"></i><div class="sh-sea"><i class="sw shs1"></i><i class="sw shs2"></i><i class="sh-sheen"></i></div><i class="tide tide1"></i></div></div>`;
 
 /* leaf texture: I draw soft leaf shapes in a tile. Each leaf is drawn 9 times (shifted a tile) so the
    edges match and there's no seam. It's random every load */
@@ -755,12 +785,21 @@ function rootTile(w, h, n, wid, col, hi){
   return `--tile:${w}px;background-size:${w}px ${h}px;background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+/* little sparkles on the shallow water */
+function glintHTML(){
+  let html = "";
+  for (let i = 0; i < (LITE ? 8 : 14); i++){
+    html += `<b class="glint" style="width:${rnd(10, 26) | 0}px;left:${rnd(2, 96)}%;top:${rnd(6, 90)}%;animation-delay:${-rnd(0, 4)}s;animation-duration:${rnd(2.5, 5)}s"></b>`;
+  }
+  return html;
+}
+
 function makeFx(){
   const tex1 = leafTile(300, 8, ["rgba(5,60,30,.38)", "rgba(15,100,45,.32)", "rgba(0,45,35,.32)"]);
   const tex2 = leafTile(200, 6, ["rgba(140,230,110,.2)", "rgba(40,140,60,.28)", "rgba(210,255,170,.14)"]);
   const rootFar  = rootTile(520, 760, 4, 5, "rgba(8,55,48,.55)", "rgba(180,220,170,.12)");
   const rootNear = rootTile(760, 900, 3, 11, "rgba(38,22,10,.5)", "rgba(210,170,100,.2)");
-  const ice = iceHTML(), bub = bubblesHTML();          // I make these once and use them in both backgrounds
+  const ice = iceHTML(), bub = bubblesHTML(), glints = glintHTML();          // I make these once and use them in both backgrounds
 
   $$(".fx").forEach(fx => {
     fx.innerHTML = FX_HTML;
@@ -770,6 +809,7 @@ function makeFx(){
     $(".mr-near", fx).style.cssText = rootNear;
     $(".L-ice", fx).insertAdjacentHTML("beforeend", ice);
     $(".L-bub", fx).innerHTML = bub;
+    $(".sh-sea", fx).insertAdjacentHTML("beforeend", glints);
   });
   setScene("all");
 }
