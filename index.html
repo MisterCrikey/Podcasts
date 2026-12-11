@@ -25,7 +25,7 @@
   --c1:#c6f4ff; --c2:#1aa6d8;
   --c3:color-mix(in srgb,var(--c2) 40%,#032038);
   --muted:rgba(255,255,255,.9);
-  --bar:84px;
+  --bar:84px;--pad:max(28px,calc((100vw - 1280px) / 2));
   /* I drew one tiny wave and repeat it sideways to make water. It tiles perfectly */
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 40Q100 15 200 40T400 40V120H0Z' fill='rgba(255,255,255,0.10)'/%3E%3Cpath d='M0 40Q100 15 200 40T400 40' fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='2.5'/%3E%3Cpath d='M0 72Q100 52 200 72T400 72' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/%3E%3C/svg%3E");
   transition:--c1 .8s ease,--c2 .8s ease;
@@ -167,8 +167,8 @@ h1,h2,h3,.chip,.info b,.ptitle,.ib.skip{text-shadow:0 1px 3px rgba(0,25,55,.6)}
 /* ==========================================================
    3. HOME (categories + tiles)
    ========================================================== */
-#home{position:relative;z-index:1;height:calc(100% - var(--bar));overflow-y:auto;padding:0 28px 40px;-webkit-overflow-scrolling:touch}
-header{position:sticky;top:0;z-index:5;margin:0 -28px;padding:18px 28px 14px;
+#home{position:relative;z-index:1;height:calc(100% - var(--bar) - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:0 var(--pad) 40px;-webkit-overflow-scrolling:touch}
+header{position:sticky;top:0;z-index:5;margin:0 calc(var(--pad) * -1);padding:18px var(--pad) 14px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c3) 82%,transparent),color-mix(in srgb,var(--c3) 58%,transparent));
   border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(0,30,70,.25)}
 header h1{font-size:1.9rem;font-weight:600;margin-bottom:14px;letter-spacing:.2px;text-shadow:0 2px 4px rgba(0,20,50,.8),0 0 14px rgba(0,20,50,.5)}
@@ -210,6 +210,99 @@ section h2 small{font-size:.85rem;color:var(--muted);font-weight:400}
 .cover::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;pointer-events:none;
   background:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.02));border-radius:0 0 55% 55%/0 0 30% 30%}
 .card .cover{margin-bottom:12px}
+
+
+/* ==========================================================
+   3b. BEHIND THE MICROPHONE: one big card on the home page that opens
+   into a full "story" you swipe through (Spotify Wrapped style)
+   ========================================================== */
+#process{margin-top:26px}
+#process[hidden]{display:none}
+.hero{--c3:color-mix(in srgb,var(--c2) 40%,#032038);position:relative;display:block;width:100%;text-align:left;overflow:hidden;cursor:pointer;
+  border-radius:22px;padding:30px 30px 26px;min-height:210px;border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,color-mix(in srgb,var(--c2) 55%,transparent));
+  box-shadow:0 10px 26px rgba(0,30,70,.32),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .2s}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;border-radius:21px 21px 60% 60%/21px 21px 24% 24%;
+  background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.03));pointer-events:none}
+.hero>*{position:relative}
+.hero .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:34px}
+.hero h2{display:block;border:0;padding:0;margin:0;font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.02;font-weight:700;letter-spacing:-.02em;max-width:11em}
+.hero .sub{margin-top:10px;font-size:1.02rem;font-weight:300;letter-spacing:.01em;color:var(--muted)}
+.hero .go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:.88rem;font-weight:600;letter-spacing:.04em}
+.hero .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0a4466;box-shadow:0 2px 8px rgba(0,30,60,.35)}
+.hero .go svg{width:16px;height:16px}
+.hero .ghost{position:absolute;right:-18px;bottom:-26px;width:190px;height:190px;opacity:.16;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.hero .ghost .f{fill:#fff;stroke:none}
+@media (hover:hover){.hero:hover{transform:translateY(-3px)}}
+
+/* the opened story */
+#story{position:fixed;inset:0;z-index:80;display:none;place-items:center;overflow:hidden;background:rgba(2,16,34,0);transition:background .35s}
+#story.on{display:grid}
+#story.show{background:rgba(2,16,34,.72)}
+.sv{position:relative;width:min(100vw,460px);height:100vh;height:100dvh;max-height:820px;overflow:hidden;background:#05213d;color:#fff;
+  border-radius:0;transform-origin:0 0;will-change:transform}
+@media (min-width:700px){.sv{height:min(94vh,820px);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}}
+.strack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:opacity .25s .12s;opacity:0}
+.strack::-webkit-scrollbar{display:none}
+#story.show .strack,#story.show .stop,#story.show .sarrows{opacity:1}
+.slide{--c3:color-mix(in srgb,var(--c2) 40%,#032038);--sym:132px;--top:max(86px,calc(env(safe-area-inset-top) + 74px));flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;
+  overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
+  padding:calc(var(--top) + var(--sym) + 30px) 30px max(40px,calc(env(safe-area-inset-bottom) + 28px));display:flex;flex-direction:column;justify-content:flex-start;
+  background:radial-gradient(circle at 15% 0%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 55%),linear-gradient(170deg,var(--c2) 0%,var(--c3) 100%)}
+.slide::-webkit-scrollbar{display:none}
+.slide .big{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 6px);width:var(--sym);height:var(--sym);fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 14px rgba(0,20,50,.4))}
+.slide .big .f{fill:#fff;stroke:none}
+.slide .num{margin-top:auto;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:14px}
+.slide h3{font-size:clamp(2rem,9vw,2.9rem);line-height:1.04;font-weight:700;letter-spacing:-.02em;margin-bottom:16px;text-shadow:0 2px 12px rgba(0,25,55,.35)}
+.slide p{font-size:1.12rem;line-height:1.5;font-weight:300;color:rgba(255,255,255,.95);max-width:26em}
+.slide ul{list-style:none;font-size:1.12rem;line-height:1.35;font-weight:300}
+.slide li{padding:11px 0;border-top:1px solid rgba(255,255,255,.28)}
+.slide li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.slide.first h3{font-size:clamp(2.5rem,12vw,3.8rem)}
+.slide .hint{margin-top:26px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.stop{position:absolute;left:0;right:0;top:0;z-index:5;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;opacity:0;transition:opacity .25s .12s}
+.segs{display:flex;gap:4px}
+.segs i{position:relative;flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.segs i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.segs i.done::after{transform:none}
+.segs i.cur::after{animation:segfill var(--dur,7000ms) linear forwards}
+.segs i.cur:last-child::after{animation:none;transform:none}   /* the last card just stays */
+#story.hold .segs i.cur::after{animation-play-state:paused}   /* press and hold to pause */
+@keyframes segfill{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.segs i.cur::after{animation:none;transform:none}}
+#story .sclose{position:absolute;right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 14px);pointer-events:auto;z-index:6}
+.sclose svg{width:18px;height:18px}
+.sarrows{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s .12s;z-index:4}
+.sarrows button{pointer-events:auto;position:absolute;bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px}
+.sarrows .l{right:64px}.sarrows .r{right:16px}
+@media (hover:hover){.slide{padding-bottom:76px}}
+.sarrows svg{width:22px;height:22px}
+@media (hover:none){.sarrows{display:none}}
+
+/* credits slides */
+.slide.creds{--sym:0px}
+.slide.creds .big{display:none}
+.slide.creds h3{font-size:clamp(1.8rem,7.5vw,2.5rem);margin-bottom:18px}
+.who{padding:14px 0;border-top:1px solid rgba(255,255,255,.28)}
+.who:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.who b{display:block;font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+.who span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:8px}
+.who p{font-size:.95rem;line-height:1.45;font-weight:300}
+.slide.intro h3{font-size:clamp(2.1rem,9.5vw,3.2rem)}
+/* home: slim credits card under the hero */
+.credit-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:14px;padding:16px 20px;text-align:left;border-radius:18px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:0 6px 16px rgba(0,30,70,.25),inset 0 1px 0 rgba(255,255,255,.85)}
+.credit-row b{display:block;font-size:1rem;font-weight:600}
+.credit-row span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.credit-row i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#0a4466}
+.credit-row svg{width:16px;height:16px}
+@media (hover:hover){.credit-row:hover{filter:brightness(1.1)}}
+/* sizing for every screen */
+@media (min-width:861px){.hero{padding:44px 44px 36px;min-height:260px}.hero .eyebrow{margin-bottom:48px}.hero .ghost{width:260px;height:260px;right:10px;bottom:-40px}}
+@media (max-width:520px){.hero{padding:22px 20px 20px;min-height:0;border-radius:20px}.hero .eyebrow{margin-bottom:22px;font-size:.66rem}.hero .sub{font-size:.95rem}.hero .go{margin-top:18px;font-size:.82rem}.hero .ghost{width:150px;height:150px}
+  .slide{padding-left:24px;padding-right:24px}.sclose{right:10px}}
+@media (max-height:720px){.slide{--sym:88px}.slide h3{margin-bottom:12px}.slide p,.slide ul{font-size:1.02rem}.slide li{padding:8px 0}.slide.creds .who{padding:11px 0}.slide.creds{--sym:0px}}
+@media (max-height:560px){.slide{--sym:0px}.slide .big{display:none}}
 
 /* ==========================================================
    4. GLOSSY ORBS + BUTTONS
@@ -360,9 +453,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
    7. PHONES
    ========================================================== */
 @media (max-width:860px){
-  :root{--bar:76px}
-  #home{padding:0 16px 24px}
-  header{margin:0 -16px;padding:14px 16px 10px}
+  :root{--bar:76px;--pad:16px}
+  #home{padding:0 var(--pad) 24px}
+  header{padding:14px var(--pad) 10px}
   header h1{font-size:1.5rem;margin-bottom:10px}
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .badge{opacity:.95;transform:none;width:38px;height:38px}
@@ -469,6 +562,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .cperson b{display:block;font-size:1rem;text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .cperson span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
 .cfoot{flex:none;text-align:center;padding:12px 20px 18px;font-size:.9rem;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,25,55,.6)}
+/* ==========================================================
+   CREDITS SECTION (home page): one glass card per educator
+   ========================================================== */
+#team[hidden]{display:none}
+#team{margin-top:40px}
+#team .tlead{margin:-6px 0 18px;max-width:42em;font-size:.95rem;line-height:1.5;font-weight:300;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.tcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.12) 55%,color-mix(in srgb,var(--c2) 60%,transparent));
+  box-shadow:0 8px 20px rgba(0,30,70,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:40%;border-radius:19px 19px 60% 60%/19px 19px 24% 24%;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.03));pointer-events:none}
+.thead{position:relative;display:flex;align-items:center;gap:14px;min-width:0}
+.tava{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;font-weight:700;letter-spacing:.02em;border:2px solid #fff;
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,30,60,.35);text-shadow:0 1px 3px rgba(0,25,55,.5)}
+.thead div{min-width:0}
+.thead b{display:block;font-size:1.15rem;font-weight:600;line-height:1.2;text-shadow:0 1px 3px rgba(0,25,55,.6)}
+.thead span{display:block;margin-top:5px;font-size:.68rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tcard p{position:relative;font-size:.95rem;line-height:1.55;font-weight:300;color:rgba(255,255,255,.95)}
+@media (max-width:520px){.tcard{padding:18px}.tava{width:48px;height:48px;font-size:1rem}.thead b{font-size:1.08rem}}
 </style>
 </head>
 
@@ -492,7 +604,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <h1>Glorbic</h1>
     <nav class="chips" id="chips" aria-label="Categories"></nav>
   </header>
+  <section id="process" aria-label="Behind the Microphone: how we made our podcasts"></section>
   <div id="lists"></div>
+  <section id="team" aria-label="Credits"></section>
 </div>
 
 <!-- ============ BOTTOM BAR ============ -->
@@ -864,6 +978,7 @@ function setFilter(k, push){
   if (push) history.pushState({ k }, "");          // so the phone's back button goes to the previous category
   applyTheme(filter);
   renderChips(); renderTiles();
+  $("#process").hidden = $("#team").hidden = filter !== "all";
   $("#home").scrollTo(0, 0);
 }
 
@@ -1198,9 +1313,199 @@ document.addEventListener("dragstart",   e => e.preventDefault());
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.classList.contains("show")){ ev.stopImmediatePropagation(); close(); } }, true);
 })();
 
+
+/* ==========================================================
+   B2. PROCESS CARDS
+   The slidable "Behind the Microphone" row. One object = one card.
+   sym = which little drawing (see SYMBOLS). c1/c2 = light + main color (optional).
+   ========================================================== */
+const SYMBOLS = {
+  mic:'<rect x="18" y="5" width="12" height="23" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v7M16 42h16"/>',
+  headphones:'<path d="M9 30v-6a15 15 0 0 1 30 0v6"/><rect x="7" y="28" width="9" height="13" rx="3.5"/><rect x="32" y="28" width="9" height="13" rx="3.5"/>',
+  question:'<path d="M16 17a8 8 0 1 1 11.5 7.2c-2.3 1.2-3.5 2.8-3.5 5.3"/><circle class="f" cx="24" cy="38" r="2.2"/>',
+  bulb:'<path d="M24 5a13 13 0 0 0-7 24v5h14v-5A13 13 0 0 0 24 5z"/><path d="M19 41h10M21 45h6"/>',
+  group:'<circle cx="15" cy="16" r="6"/><circle cx="33" cy="16" r="6"/><path d="M4 40a11 11 0 0 1 22 0M22 40a11 11 0 0 1 22 0"/>',
+  ice:'<path d="M5 29l13-18 6 10 6-8 13 16z"/><path d="M4 37q5-4 10 0t10 0 10 0 10 0"/>',
+  coral:'<path d="M24 43V22M24 33L14 23V11M24 28l10-10V9M14 23l-7-6M34 18l7-6"/><path d="M8 43h32"/>',
+  beach:'<circle cx="33" cy="14" r="6"/><path d="M4 31q5-4 10 0t10 0 10 0 10 0M4 40q5-4 10 0t10 0 10 0 10 0"/>',
+  mangrove:'<path d="M9 18q15-15 30 0"/><path d="M24 17v7M24 24L12 41M24 24l-5 17M24 24l5 17M24 24l12 17"/><path d="M5 43h38"/>',
+  leaf:'<path d="M9 39C9 19 21 8 40 8c0 20-10 31-28 31z"/><path d="M9 39l19-19"/>',
+  search:'<circle cx="21" cy="21" r="12"/><path d="M30 30l13 13"/>',
+  check:'<circle cx="24" cy="24" r="17"/><path d="M15 24l6 6 12-13"/>',
+  pencil:'<path d="M8 41l3-11L33 8l7 7-22 22z"/><path d="M29 12l7 7"/>',
+  music:'<path d="M18 35V11l21-5v24"/><circle cx="13" cy="35" r="5"/><circle cx="34" cy="30" r="5"/>',
+  wave:'<path d="M8 20v8M15 13v22M22 6v36M29 13v22M36 18v12M42 22v4"/>',
+  rec:'<circle cx="24" cy="24" r="18"/><circle class="f" cx="24" cy="24" r="8"/>',
+  planet:'<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-9 10-9 26 0 36M24 6c9 10 9 26 0 36"/>'
+};
+
+const CREW = [
+  { name:"Ms. Jennifer Viñas", role:"Lead Vision for Language Planning", desc:"Set the strategic direction for the unit's language learning. Her vision shaped every learning intention, giving each episode its purpose, coherence and voice." },
+  { name:"Mr. Lucas Farias", role:"Language Resource Creation", desc:"Designed and produced the learning resources and the listening experience that carry Grade 4's work to its audience." },
+  { name:"Mr. Cesar Mori", role:"Social Studies Investigative Approach", desc:"Led the investigative framework that taught learners to question, gather evidence and connect their findings to the world around them." },
+  { name:"Ms. Livia Ribeiro", role:"Creative Visual Covers for Podcasts", desc:"Art direction and original cover artwork that gave every podcast its own distinct and memorable visual identity." },
+  { name:"Mr. Stephen Evison", role:"Geography and Unit Studies", desc:"Anchored the unit in geography and unit studies, connecting each ecosystem to the central idea of Sharing the Planet." },
+  { name:"Ms. Isadora Araújo", role:"Researching and Oracy Practicing", desc:"Guided learners from first source to final take, building the research skills and oracy that give each podcast its voice." }
+];
+
+const PROCESS = [
+  { sym:"mic", title:"Behind the Microphone", sub:"From first listen to final take." },
+  { sym:"headphones", title:"It all started with listening", text:"Before making anything, we listened to a sample podcast. We noticed how the host opens, how the story is told and how sound keeps us interested." },
+  { sym:"question", title:"Stop and reflect", text:"We paused for provocations: questions, wonders and curiosities from young learners that would drive our inquiry." },
+  { sym:"bulb", title:"Our big questions", items:["Why is there so much trash?","How can we help?","Why is it being destroyed?","What animals live there?"] },
+  { sym:"group", title:"Choosing an area", text:"Working in groups, we chose one area to investigate: mangroves, coral reefs, glaciers, Bertioga or rainforests." },
+  { sym:"ice", title:"Glaciers", c1:"#a8e8ff", c2:"#1a8fd1", items:["How do glaciers melt?","Why is there so much ice?","How can we stop global warming?"] },
+  { sym:"coral", title:"Coral reefs", c1:"#8ee8f0", c2:"#0a8fb5", items:["Why did the beautiful colors disappear?","What are corals?","How can we help the reefs?"] },
+  { sym:"beach", title:"Bertioga and beaches", c1:"#ffe3a8", c2:"#f09a2c", items:["Why is it so polluted?","What caused the pollution?","How can we preserve our beaches?"] },
+  { sym:"mangrove", title:"Mangroves", c1:"#a0f0e0", c2:"#12a3a0", items:["How does a mangrove swamp become dry?","How can we stop that?"] },
+  { sym:"leaf", title:"Rainforests", c1:"#c2f58f", c2:"#3aa23f", items:["Why is the Amazon being destroyed?","Why do people cut the trees?","Which animals live there?"] },
+  { sym:"search", title:"Collaborative research", text:"We shared ideas, divided responsibilities and gathered information from a range of sources." },
+  { sym:"check", title:"Checking information", text:"Good podcasters check their facts. Together we double-checked what we found before it went into our scripts." },
+  { sym:"pencil", title:"Writing the script", text:"We turned our research into a script, putting our learning into our own words so listeners could follow along." },
+  { sym:"music", title:"Music and sound effects", text:"Each group chose their background music and funny sound effects to set the mood and catch the audience's attention." },
+  { sym:"wave", title:"Finding our podcast voices", text:"We practised reading with fluency, expression and clarity, so listeners would learn something new and enjoy listening." },
+  { sym:"rec", title:"Recording", text:"With scripts ready and voices warmed up, we recorded our episodes, ready to share them with you." },
+  { sym:"group", kind:"intro", title:"The people behind the microphone", sub:"Credits", c1:"#8fb7e0", c2:"#0f3a73" },
+  { sym:"group", kind:"credits", title:"Vision & Resources", c1:"#8fb7e0", c2:"#0f3a73", credits:CREW.slice(0, 3) },
+  { sym:"group", kind:"credits", title:"Creativity & Inquiry", c1:"#8fb7e0", c2:"#0f3a73", credits:CREW.slice(3) },
+  { sym:"planet", title:"Press play!", text:"Our podcasts help us value the natural environment and think about ways to protect it. Scroll down and listen!" }
+];
+
+/* slides without their own colors take turns in these palettes (light, main) */
+const PALETTES = [["#7fb6e8","#1b4f9c"],["#a8e8ff","#1a8fd1"],["#a0f0e0","#12a3a0"]];
+const slideColors = (p, n) => p.c2 ? [p.c1, p.c2] : PALETTES[n % PALETTES.length];
+const svgOf = (name, cls) => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${SYMBOLS[name]}</svg>`;
+const CLOSE_X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const CHEV_L = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7-2 2-9-9 9-9z"/></svg>';
+const CHEV_R = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7 2 2 9-9-9-9z"/></svg>';
+
+function renderProcess(){
+  const first = PROCESS[0];
+  $("#process").innerHTML = `
+    <button class="hero" id="heroCard" type="button" aria-label="Open Behind the Microphone, ${PROCESS.length} cards">
+      ${svgOf(first.sym, "ghost")}
+      <div class="eyebrow">Grade 4 · Sharing the Planet</div>
+      <h2>${esc(first.title)}</h2>
+      <div class="sub">${esc(first.sub)}</div>
+      <span class="go"><i>${ICONS.play}</i>Open the story · ${PROCESS.length} cards</span>
+    </button>
+    <button class="credit-row" id="creditCard" type="button" aria-label="Open the credits">
+      <div><b>Credits</b><span>The team behind the microphone</span></div>
+      <i>${CHEV_R}</i>
+    </button>`;
+}
+
+function renderTeam(){
+  const ini = n => { const w = n.replace(/^(Ms|Mr)\.\s*/, "").split(/\s+/); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); };
+  $("#team").innerHTML = `
+    <h2>✨ Credits <small>The people behind Glorbic</small></h2>
+    <p class="tlead">Six educators brought their expertise together to guide the Grade 4 Investigation, from the first big question to the final recording.</p>
+    <div class="tgrid">${CREW.map(w => `
+      <article class="tcard">
+        <div class="thead"><div class="tava" aria-hidden="true">${esc(ini(w.name))}</div><div><b>${esc(w.name)}</b><span>${esc(w.role)}</span></div></div>
+        <p>${esc(w.desc)}</p>
+      </article>`).join("")}
+    </div>`;
+}
+
+/* ---- the story viewer ---- */
+let storyBuilt = false;
+function buildStory(){
+  if (storyBuilt) return; storyBuilt = true;
+  const box = document.createElement("div");
+  box.id = "story"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Behind the Microphone");
+  box.innerHTML = `
+    <div class="sv" id="sv">
+      <div class="strack" id="strack">${PROCESS.map((p, n) => {
+        const [c1, c2] = slideColors(p, n);
+        const cls = n === 0 ? "first" : p.kind === "credits" ? "creds" : p.kind || "";
+        return `<article class="slide ${cls}" style="--c1:${c1};--c2:${c2}">
+          ${svgOf(p.sym, "big")}
+          <div class="num">${n === 0 ? "Grade 4 · Sharing the Planet" : p.kind ? "Credits" : String(n).padStart(2, "0") + " / " + String(PROCESS.length - 1).padStart(2, "0")}</div>
+          <h3>${esc(p.title)}</h3>
+          ${n === 0 ? `<p>${esc(p.sub)}</p><div class="hint">Swipe or tap →</div>`
+            : p.kind === "intro" ? `<p>Six educators. One shared vision for Grade 4.</p>`
+            : p.credits ? p.credits.map(w => `<div class="who"><b>${esc(w.name)}</b><span>${esc(w.role)}</span><p>${esc(w.desc)}</p></div>`).join("")
+            : p.items ? `<ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>${esc(p.text)}</p>`}
+        </article>`; }).join("")}
+      </div>
+      <div class="stop"><div class="segs" id="segs">${PROCESS.map((p, n) => `<i style="--dur:${p.kind === "credits" ? 12000 : n === 0 ? 5000 : 8000}ms"></i>`).join("")}</div></div>
+      <button class="ib sclose" id="sclose" type="button" aria-label="Close">${CLOSE_X}</button>
+      <div class="sarrows">
+        <button class="ib l" id="sprev" type="button" aria-label="Previous card">${CHEV_L}</button>
+        <button class="ib r" id="snext" type="button" aria-label="Next card">${CHEV_R}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(box);
+
+  const track = $("#strack"), segs = $$("#segs i");
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = n => track.scrollTo({ left: Math.max(0, Math.min(PROCESS.length - 1, n)) * track.clientWidth, behavior: "smooth" });
+  const paint = () => { const c = idx(); segs.forEach((el, k) => el.className = k < c ? "done" : k === c ? "cur" : ""); };
+  track.addEventListener("scroll", () => requestAnimationFrame(paint), { passive: true });
+
+  /* AUTO-ADVANCE: each bar fills over its card's time (CSS), then I slide to the next card.
+     Pressing and holding anywhere on the card pauses it. */
+  $("#segs").addEventListener("animationend", ev => { if (ev.animationName === "segfill" && idx() < PROCESS.length - 1) go(idx() + 1); });
+  const hold = on => box.classList.toggle("hold", on);
+  box.addEventListener("pointerdown", () => hold(true));
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => box.addEventListener(t, () => hold(false)));
+
+  /* tap the left third = back, the rest = next (a swipe doesn't fire a click, so no clash) */
+  track.addEventListener("click", ev => {
+    const r = track.getBoundingClientRect();
+    ev.clientX - r.left < r.width / 3 ? go(idx() - 1) : go(idx() + 1);
+  });
+  $("#sprev").addEventListener("click", () => go(idx() - 1));
+  $("#snext").addEventListener("click", () => go(idx() + 1));
+  $("#sclose").addEventListener("click", closeStory);
+  box.addEventListener("click", ev => { if (ev.target === box) closeStory(); });
+  document.addEventListener("keydown", ev => {
+    if (!box.classList.contains("on")) return;
+    if (ev.key === "Escape") { ev.stopImmediatePropagation(); closeStory(); }
+    else if (ev.key === "ArrowRight") go(idx() + 1);
+    else if (ev.key === "ArrowLeft") go(idx() - 1);
+  }, true);
+  box._paint = paint;
+}
+
+/* the card grows from the hero card into the story (and shrinks back on close) */
+function flip(from, to, sv, forward, done){
+  const dx = from.left - to.left, dy = from.top - to.top, sx = from.width / to.width, sy = from.height / to.height;
+  const a = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+  sv.style.transition = "none"; sv.style.transform = forward ? a : "none";
+  sv.getBoundingClientRect();
+  sv.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1)";
+  sv.style.transform = forward ? "none" : a;
+  setTimeout(done, 430);
+}
+function openStory(start = 0, opener = $("#heroCard")){
+  buildStory();
+  const box = $("#story"), sv = $("#sv"), track = $("#strack");
+  const from = opener.getBoundingClientRect();
+  box.classList.add("on");
+  track.style.scrollSnapType = "none"; track.scrollLeft = start * track.clientWidth; track.style.scrollSnapType = ""; box._paint();
+  const to = sv.getBoundingClientRect();
+  requestAnimationFrame(() => box.classList.add("show"));
+  flip(from, to, sv, true, () => { sv.style.transition = ""; });
+  box._opener = opener;
+}
+function closeStory(){
+  const box = $("#story"), sv = $("#sv");
+  const to = sv.getBoundingClientRect(), from = (box._opener || $("#heroCard")).getBoundingClientRect();
+  box.classList.remove("show");
+  flip(from, to, sv, false, () => { box.classList.remove("on"); sv.style.transform = ""; sv.style.transition = ""; box._opener && box._opener.focus(); });
+}
+$("#process").addEventListener("click", ev => {
+  if (ev.target.closest("#heroCard")) openStory(0, $("#heroCard"));
+  else if (ev.target.closest("#creditCard")) openStory(PROCESS.findIndex(p => p.kind === "intro"), $("#creditCard"));
+});
+
 /* ---------- GO! ---------- */
 makeFx();
 renderChips();
+renderProcess();
+renderTeam();
 renderTiles();
 </script>
 <script>
