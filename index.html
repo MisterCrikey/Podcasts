@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1aa6d8">
-<title>Podcasts</title>
+<title>Glorbic</title>
 <link rel="icon" href="pod-favicon.ico" sizes="48x48">
 <link rel="icon" href="pod-icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="pod-apple-touch-icon.png">
@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Glorbic">
+<meta name="application-name" content="Glorbic">
 
 <style>
 /* ==========================================================
@@ -289,14 +290,6 @@ section h2 small{font-size:.85rem;color:var(--muted);font-weight:400}
 .who span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:8px}
 .who p{font-size:.95rem;line-height:1.45;font-weight:300}
 .slide.intro h3{font-size:clamp(2.1rem,9.5vw,3.2rem)}
-/* home: slim credits card under the hero */
-.credit-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:14px;padding:16px 20px;text-align:left;border-radius:18px;cursor:pointer;
-  border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:0 6px 16px rgba(0,30,70,.25),inset 0 1px 0 rgba(255,255,255,.85)}
-.credit-row b{display:block;font-size:1rem;font-weight:600}
-.credit-row span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
-.credit-row i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#0a4466}
-.credit-row svg{width:16px;height:16px}
-@media (hover:hover){.credit-row:hover{filter:brightness(1.1)}}
 /* sizing for every screen */
 @media (min-width:861px){.hero{padding:44px 44px 36px;min-height:260px}.hero .eyebrow{margin-bottom:48px}.hero .ghost{width:260px;height:260px;right:10px;bottom:-40px}}
 @media (max-width:520px){.hero{padding:22px 20px 20px;min-height:0;border-radius:20px}.hero .eyebrow{margin-bottom:22px;font-size:.66rem}.hero .sub{font-size:.95rem}.hero .go{margin-top:18px;font-size:.82rem}.hero .ghost{width:150px;height:150px}
@@ -562,25 +555,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .cperson b{display:block;font-size:1rem;text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .cperson span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
 .cfoot{flex:none;text-align:center;padding:12px 20px 18px;font-size:.9rem;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,25,55,.6)}
-/* ==========================================================
-   CREDITS SECTION (home page): one glass card per educator
-   ========================================================== */
-#team[hidden]{display:none}
-#team{margin-top:40px}
-#team .tlead{margin:-6px 0 18px;max-width:42em;font-size:.95rem;line-height:1.5;font-weight:300;color:var(--muted)}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.tcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.75);
-  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.12) 55%,color-mix(in srgb,var(--c2) 60%,transparent));
-  box-shadow:0 8px 20px rgba(0,30,70,.3),inset 0 1px 0 rgba(255,255,255,.9)}
-.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:40%;border-radius:19px 19px 60% 60%/19px 19px 24% 24%;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.03));pointer-events:none}
-.thead{position:relative;display:flex;align-items:center;gap:14px;min-width:0}
-.tava{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;font-weight:700;letter-spacing:.02em;border:2px solid #fff;
-  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,30,60,.35);text-shadow:0 1px 3px rgba(0,25,55,.5)}
-.thead div{min-width:0}
-.thead b{display:block;font-size:1.15rem;font-weight:600;line-height:1.2;text-shadow:0 1px 3px rgba(0,25,55,.6)}
-.thead span{display:block;margin-top:5px;font-size:.68rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tcard p{position:relative;font-size:.95rem;line-height:1.55;font-weight:300;color:rgba(255,255,255,.95)}
-@media (max-width:520px){.tcard{padding:18px}.tava{width:48px;height:48px;font-size:1rem}.thead b{font-size:1.08rem}}
 </style>
 </head>
 
@@ -606,7 +580,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   </header>
   <section id="process" aria-label="Behind the Microphone: how we made our podcasts"></section>
   <div id="lists"></div>
-  <section id="team" aria-label="Credits"></section>
 </div>
 
 <!-- ============ BOTTOM BAR ============ -->
@@ -978,7 +951,7 @@ function setFilter(k, push){
   if (push) history.pushState({ k }, "");          // so the phone's back button goes to the previous category
   applyTheme(filter);
   renderChips(); renderTiles();
-  $("#process").hidden = $("#team").hidden = filter !== "all";
+  $("#process").hidden = filter !== "all";
   $("#home").scrollTo(0, 0);
 }
 
@@ -1340,12 +1313,12 @@ const SYMBOLS = {
 };
 
 const CREW = [
-  { name:"Ms. Jennifer Viñas", role:"Lead Vision for Language Planning", desc:"Set the strategic direction for the unit's language learning. Her vision shaped every learning intention, giving each episode its purpose, coherence and voice." },
-  { name:"Mr. Lucas Farias", role:"Language Resource Creation", desc:"Designed and produced the learning resources and the listening experience that carry Grade 4's work to its audience." },
-  { name:"Mr. Cesar Mori", role:"Social Studies Investigative Approach", desc:"Led the investigative framework that taught learners to question, gather evidence and connect their findings to the world around them." },
-  { name:"Ms. Livia Ribeiro", role:"Creative Visual Covers for Podcasts", desc:"Art direction and original cover artwork that gave every podcast its own distinct and memorable visual identity." },
-  { name:"Mr. Stephen Evison", role:"Geography and Unit Studies", desc:"Anchored the unit in geography and unit studies, connecting each ecosystem to the central idea of Sharing the Planet." },
-  { name:"Ms. Isadora Araújo", role:"Researching and Oracy Practicing", desc:"Guided learners from first source to final take, building the research skills and oracy that give each podcast its voice." }
+  { name:"Ms. Jennifer Viñas", role:"Lead Vision for Language Planning", desc:"Set the strategic direction for the unit's language learning" },
+  { name:"Mr. Lucas Farias", role:"Language Resource Creation", desc:"Designed Glorbic and produced the learning resources alongside its listening experience." },
+  { name:"Mr. Cesar Mori", role:"Social Studies Investigative Approach", desc:"Led the investigative framework on social studies and historical processes." },
+  { name:"Ms. Livia Ribeiro", role:"Creative Visual Covers for Podcasts", desc:"Art direction and original cover artwork producing visual identity." },
+  { name:"Mr. Stephen Evison", role:"Geography and Unit Studies", desc:"Anchored the unit in geography studies, connecting each ecosystem to the central idea." },
+  { name:"Ms. Isadora Araújo", role:"Researching and Oracy Practicing", desc:"Guided learners building the research skills and oracy that give each podcast its voice." }
 ];
 
 const PROCESS = [
@@ -1388,27 +1361,10 @@ function renderProcess(){
       <h2>${esc(first.title)}</h2>
       <div class="sub">${esc(first.sub)}</div>
       <span class="go"><i>${ICONS.play}</i>Open the story · ${PROCESS.length} cards</span>
-    </button>
-    <button class="credit-row" id="creditCard" type="button" aria-label="Open the credits">
-      <div><b>Credits</b><span>The team behind the microphone</span></div>
-      <i>${CHEV_R}</i>
     </button>`;
 }
 
-function renderTeam(){
-  const ini = n => { const w = n.replace(/^(Ms|Mr)\.\s*/, "").split(/\s+/); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); };
-  $("#team").innerHTML = `
-    <h2>✨ Credits <small>The people behind Glorbic</small></h2>
-    <p class="tlead">Six educators brought their expertise together to guide the Grade 4 Investigation, from the first big question to the final recording.</p>
-    <div class="tgrid">${CREW.map(w => `
-      <article class="tcard">
-        <div class="thead"><div class="tava" aria-hidden="true">${esc(ini(w.name))}</div><div><b>${esc(w.name)}</b><span>${esc(w.role)}</span></div></div>
-        <p>${esc(w.desc)}</p>
-      </article>`).join("")}
-    </div>`;
-}
-
-/* ---- the story viewer ---- */
+/* ---- Story kinda thingy ---- */
 let storyBuilt = false;
 function buildStory(){
   if (storyBuilt) return; storyBuilt = true;
@@ -1498,18 +1454,20 @@ function closeStory(){
 }
 $("#process").addEventListener("click", ev => {
   if (ev.target.closest("#heroCard")) openStory(0, $("#heroCard"));
-  else if (ev.target.closest("#creditCard")) openStory(PROCESS.findIndex(p => p.kind === "intro"), $("#creditCard"));
 });
 
-/* ---------- GO! ---------- */
+/* ---------- GO SECTION ---------- */
 makeFx();
 renderChips();
 renderProcess();
-renderTeam();
 renderTiles();
 </script>
 <script>
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("pod-sw.js").catch(() => {}));
+if ("serviceWorker" in navigator){
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (reloaded) return; reloaded = true; location.reload(); });   // a new version took over: I load it right away
+  window.addEventListener("load", () => navigator.serviceWorker.register("pod-sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {}));
+}
 </script>
 </body>
 </html>
