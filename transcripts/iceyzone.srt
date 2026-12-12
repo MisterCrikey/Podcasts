@@ -4,11 +4,11 @@
 
 2
 00:00:11,666 --> 00:00:14,083
- Welcome to the icy zone!
+ Welcome to the icey zone!
 
 3
 00:00:14,541 --> 00:00:17,125
- I'm Naomi with JoGavin1!
+ I'm Naomi with Joe, Gabi and Juan!
 
 4
 00:00:17,791 --> 00:00:23,000
@@ -17,7 +17,7 @@
 
 5
 00:00:23,333 --> 00:00:25,375
- I hope you enjoyed this episode!
+ I hope you enjoy this episode!
 
 6
 00:00:26,166 --> 00:00:30,166
@@ -48,17 +48,17 @@
 
 12
 00:00:48,333 --> 00:00:53,583
- When, waiting 33, scientist Charles
+ In 1833, scientist Charles
  Darwin sailed through the
 
 13
 00:00:53,583 --> 00:00:57,416
- Pelican shell at the bottom
+ Beagle Channel at the bottom
  of the continent.
 
 14
 00:00:58,500 --> 00:01:01,500
- He threw the blue glaciers where
+ He thought the blue glaciers where
 
 15
 00:01:01,500 --> 00:01:05,041
@@ -216,7 +216,7 @@
 
 50
 00:03:22,916 --> 00:03:25,208
- So thanks for listening to Icy Zone.
+ So thanks for listening to Icey Zone.
 
 51
 00:03:25,458 --> 00:03:28,166
