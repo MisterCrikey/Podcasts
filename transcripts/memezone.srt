@@ -58,13 +58,13 @@
 
 14
 00:00:58,750 --> 00:01:02,500
- We get from BCB News, they Friday
+ We get from BBC News, Friday
  27th of November.
 
 15
 00:01:03,000 --> 00:01:07,541
- And the name who wrote it is "Lone
- Wells" and "João Guilton".
+ And the name who wrote it is Juan
+ Wells and Johm Guilton.
 
 16
 00:01:08,666 --> 00:01:11,333
@@ -159,5 +159,5 @@
 36
 00:02:32,375 --> 00:02:34,333
  Thank you all for listening
- to the MemiZone.
+ to the Meme Zone.
 
