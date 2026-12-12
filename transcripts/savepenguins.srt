@@ -1,204 +1,246 @@
 1
-00:00:01,210 --> 00:00:05,710
+00:00:01,190 --> 00:00:06,000
 What do you think will happen if all
 the glaciers of the world melt?
 
 2
-00:00:05,710 --> 00:00:06,793
+00:00:06,560 --> 00:00:07,938
 I don't know!
 
 3
-00:00:07,501 --> 00:00:10,001
+00:00:07,938 --> 00:00:09,981
 So listen to this podcast and
 you will discover!
 
 4
-00:00:10,001 --> 00:00:11,168
+00:00:20,380 --> 00:00:21,678
 Hi, my name is Helena.
 
 5
-00:00:11,210 --> 00:00:12,210
-Hi, my name is Rafa.
+00:00:21,678 --> 00:00:22,901
+Hi, my name is Rafaela.
 
 6
-00:00:12,418 --> 00:00:13,793
+00:00:22,901 --> 00:00:24,458
 Hi, my name is Catharina.
 
 7
-00:00:13,793 --> 00:00:14,751
+00:00:24,458 --> 00:00:25,414
 Hi, my name is Julia.
 
 8
-00:00:15,001 --> 00:00:16,335
+00:00:25,486 --> 00:00:26,869
 Today we're listening to the
 
 9
-00:00:16,335 --> 00:00:18,710
+00:00:26,869 --> 00:00:29,244
 podcast that's called "Save
 the Penguins."
 
 10
-00:00:18,835 --> 00:00:20,793
+00:00:29,369 --> 00:00:31,327
 A podcast that talks about glaciers.
 
 11
-00:00:21,543 --> 00:00:22,751
+00:00:32,077 --> 00:00:33,285
 So let's go!
 
 12
-00:00:22,751 --> 00:00:27,835
+00:00:33,285 --> 00:00:38,369
 What is a glacier?
 
 13
-00:00:27,835 --> 00:00:32,543
+00:00:38,369 --> 00:00:43,077
 A glacier is a permanent body of dense
 ice. Snow and ice feed
 
 14
-00:00:32,543 --> 00:00:35,710
+00:00:43,077 --> 00:00:46,244
 rivers and streams that flow
 into the valley.
 
 15
-00:00:36,210 --> 00:00:38,543
+00:00:46,744 --> 00:00:49,077
 Farmers use this water to irrigate
 their crops.
 
 16
-00:00:38,876 --> 00:00:40,793
+00:00:49,410 --> 00:00:51,327
 People also use it in their homes.
 
 17
-00:00:40,835 --> 00:00:44,210
+00:00:51,369 --> 00:00:54,744
 Where did you get this information?
 
 18
-00:00:44,210 --> 00:00:46,793
+00:00:54,744 --> 00:00:57,327
 We researched in an article called "The
 
 19
-00:00:46,793 --> 00:00:49,501
+00:00:57,327 --> 00:01:00,035
 Mountain Ice That Gives Argentina
 Its Water."
 
 20
-00:00:49,876 --> 00:00:55,168
+00:01:00,410 --> 00:01:05,702
 This article was published on 11 of
 April of 2026 in Mendoza,
 
 21
-00:00:55,168 --> 00:00:58,251
+00:01:05,702 --> 00:01:08,785
 Argentina, Andes Mountains,
 by Rachel Flynn.
 
 22
-00:00:58,251 --> 00:01:00,251
+00:01:08,785 --> 00:01:10,785
 But how were the glaciers in the past?
 
 23
-00:01:00,251 --> 00:01:03,418
+00:01:10,785 --> 00:01:13,952
 In the past, glaciers were full of
 
 24
-00:01:03,418 --> 00:01:04,710
+00:01:13,952 --> 00:01:15,244
 ice, and every animal had a good life.
 
 25
-00:01:04,751 --> 00:01:07,960
+00:01:15,285 --> 00:01:18,494
 But now things have changed.
 
 26
-00:01:08,626 --> 00:01:10,543
+00:01:19,160 --> 00:01:21,077
 Oh my god!
 
 27
-00:01:11,043 --> 00:01:12,835
+00:01:21,577 --> 00:01:23,369
 How have humans impacted this place?
 
 28
-00:01:13,460 --> 00:01:13,668
+00:01:23,994 --> 00:01:24,202
 Well...
 
 29
-00:01:13,668 --> 00:01:16,585
+00:01:24,202 --> 00:01:27,119
 Humans have impacted this place by causing
 climate change.
 
 30
-00:01:17,043 --> 00:01:20,460
+00:01:27,577 --> 00:01:30,994
 Climate change is mostly caused
 by burning coal and oil.
 
 31
-00:01:20,960 --> 00:01:21,543
+00:01:31,494 --> 00:01:32,077
 Oh no!
 
 32
-00:01:22,335 --> 00:01:24,376
+00:01:32,869 --> 00:01:34,910
 But this is going to affect the animals,
 
 33
-00:01:24,626 --> 00:01:26,710
+00:01:35,160 --> 00:01:37,244
 plants, and people who depend on it.
 
 34
-00:01:26,710 --> 00:01:27,668
+00:01:37,244 --> 00:01:38,202
 Say whaaat?
 
 35
-00:01:27,960 --> 00:01:28,793
+00:01:38,494 --> 00:01:39,327
 Actually yes.
 
 36
-00:01:29,126 --> 00:01:32,251
+00:01:39,660 --> 00:01:42,785
 As a consequence, the local animals
 won't have a place to live.
 
 37
-00:01:32,460 --> 00:01:35,043
+00:01:42,994 --> 00:01:45,577
 The water from the ocean will become
 
 38
-00:01:35,043 --> 00:01:37,168
+00:01:45,577 --> 00:01:47,702
 more acidic, and then the fish will die.
 
 39
-00:01:37,960 --> 00:01:40,418
+00:01:48,494 --> 00:01:50,952
 And the level of the ocean
 will go up, and then
 
 40
-00:01:40,418 --> 00:01:43,335
+00:01:50,952 --> 00:01:53,869
 we will have more seaquakes
 and more tsunamis.
 
 41
-00:01:44,085 --> 00:01:45,043
+00:01:54,619 --> 00:01:55,577
 Oh no!
 
 42
-00:01:45,043 --> 00:01:47,126
+00:01:55,577 --> 00:01:57,660
 What daily actions can we take to
 
 43
-00:01:47,126 --> 00:01:49,543
+00:01:57,660 --> 00:02:00,077
 stop the impact of climate change?
 
 44
-00:01:50,126 --> 00:01:50,960
+00:02:00,660 --> 00:02:01,494
 I don't know.
 
 45
-00:01:50,960 --> 00:01:53,085
+00:02:01,494 --> 00:02:03,619
 What we can do is very simple.
 
 46
-00:01:53,335 --> 00:01:55,001
+00:02:03,869 --> 00:02:05,535
 We can use fewer things that release
 
 47
-00:01:55,001 --> 00:01:56,918
+00:02:05,535 --> 00:02:07,452
 carbon dioxide into the atmosphere.
 
 48
-00:01:56,96
+00:02:07,494 --> 00:02:11,035
+Just like using fewer gas-powered
+cars, preventing
+
+49
+00:02:11,035 --> 00:02:14,160
+wildfires, and preferring clean
+energy sources.
+
+50
+00:02:14,744 --> 00:02:19,202
+Like solar energy, wind energy, ocean
+energy, and many others.
+
+51
+00:02:19,202 --> 00:02:20,452
+What have we learned today?
+
+52
+00:02:21,160 --> 00:02:24,244
+Today we learned about
+global warming and
+
+53
+00:02:24,244 --> 00:02:27,410
+how to avoid it, and how this
+affects the glaciers.
+
+54
+00:02:27,410 --> 00:02:27,869
+And remember...
+
+55
+00:02:27,910 --> 00:02:30,285
+Glaciers are at risk!
+
+56
+00:02:30,869 --> 00:02:32,285
+Thank you for listening to...
+
+57
+00:02:32,869 --> 00:02:34,035
+Save the Penguins!
