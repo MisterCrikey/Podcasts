@@ -145,7 +145,7 @@
 
 34
 00:02:10,125 --> 00:02:12,166
- We have to preserve without trees.
+ We have to preserve the trees.
 
 35
 00:02:12,500 --> 00:02:17,583
