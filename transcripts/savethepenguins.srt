@@ -1,7 +1,7 @@
 1
 00:00:00,000 --> 00:00:04,500
  What do you think will happen if all
- the glaciers of the road melt?
+ the glaciers of the world melt?
 
 2
 00:00:04,500 --> 00:00:05,583
@@ -14,15 +14,15 @@
 
 4
 00:00:08,791 --> 00:00:09,958
- Hi, my name is Elena.
+ Hi, my name is Helena.
 
 5
 00:00:10,000 --> 00:00:11,000
- Hi, my name is Afal.
+ Hi, my name is Rafa.
 
 6
 00:00:11,208 --> 00:00:12,583
- Hi, my name is Katarina.
+ Hi, my name is Catharina.
 
 7
 00:00:12,583 --> 00:00:13,541
@@ -39,7 +39,7 @@
 
 10
 00:00:17,625 --> 00:00:19,583
- Afal is going to talk about the glaciers.
+ A Podcast that talks about the glaciers.
 
 11
 00:00:20,333 --> 00:00:21,541
