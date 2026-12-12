@@ -14,7 +14,7 @@
 
 4
 00:00:35,125 --> 00:00:36,125
- Welcome to the meltdown.
+ Welcome to The Meltdown.
 
 5
 00:00:36,625 --> 00:00:37,625
@@ -22,7 +22,7 @@
 
 6
 00:00:38,125 --> 00:00:39,291
- Hello, my name is Sambo.
+ Hello, my name is Samuel.
 
 7
 00:00:39,500 --> 00:00:40,458
@@ -30,7 +30,7 @@
 
 8
 00:00:41,333 --> 00:00:42,333
- Hi, I'm Lisa.
+ Hi, I'm Liz.
 
 9
 00:00:42,958 --> 00:00:44,375
@@ -38,7 +38,7 @@
 
 10
 00:00:44,666 --> 00:00:46,625
- And you're listening to the meltdown.
+ And you're listening to The Meltdown.
 
 11
 00:00:54,250 --> 00:00:58,166
@@ -186,7 +186,7 @@
 
 43
 00:02:47,000 --> 00:02:52,333
- So thanks for listening, Mount Dog.
+ So thanks for listening, Meltdown.
 
 44
 00:02:52,666 --> 00:02:53,750
