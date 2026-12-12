@@ -8,7 +8,7 @@
 
 3
 00:00:09,750 --> 00:00:11,541
- Welcome to the podcast "Bertiogers".
+ Welcome to the podcast Bertiogers.
 
 4
 00:00:11,875 --> 00:00:14,083
@@ -85,12 +85,11 @@
 
 21
 00:01:12,041 --> 00:01:13,833
- People have changed bear
- chug because of the
+ People have changed Bertioga because of the
 
 22
 00:01:13,833 --> 00:01:16,916
- pressure from real state, interrest
+ pressure from real state, interest
  and tourism.
 
 23
