@@ -18,7 +18,7 @@
 
 5
 00:00:18,958 --> 00:00:20,166
- Hi, I'm Vicki.
+ Hi, I'm Vicky.
 
 6
 00:00:20,375 --> 00:00:21,458
@@ -26,7 +26,7 @@
 
 7
 00:00:22,458 --> 00:00:23,416
- Hi, I'm Lelisi.
+ Hi, I'm Alice.
 
 8
 00:00:24,000 --> 00:00:24,625
@@ -55,8 +55,8 @@
 
 14
 00:00:48,875 --> 00:00:52,000
- We got from "Folot Tsong Pao" written by Jessica
- Minks and researchers about the cover of reefs.
+ We got from Folha de São Paulo written by Jessica
+ Mães and researchers about the cover of reefs.
 
 15
 00:00:52,000 --> 00:01:03,833
@@ -79,7 +79,7 @@
 
 19
 00:01:16,666 --> 00:01:19,000
- How people are affecting the cover reefs?
+ How people are affecting the coral reefs?
 
 20
 00:01:19,000 --> 00:01:22,000
@@ -225,7 +225,7 @@
 51
 00:03:06,416 --> 00:03:09,000
  You have just listened to episode
- from Topducks.
+ from Tough Ducks.
 
 52
 00:03:09,291 --> 00:03:10,250
