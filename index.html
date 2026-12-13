@@ -555,6 +555,55 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .cperson b{display:block;font-size:1rem;text-shadow:0 1px 3px rgba(0,25,55,.6)}
 .cperson span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
 .cfoot{flex:none;text-align:center;padding:12px 20px 18px;font-size:.9rem;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,25,55,.6)}
+
+/* ---- sources (academic citation inside the credits panel) ---- */
+.csrc{margin-top:16px;padding:14px 16px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.6);-webkit-user-select:text;user-select:text;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1))}
+.csrc h4{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;text-shadow:0 1px 3px rgba(0,25,55,.6)}
+.csrc p{font-family:Georgia,"Times New Roman",serif;font-size:.95rem;line-height:1.55;padding-left:1.6em;text-indent:-1.6em;text-shadow:0 1px 2px rgba(0,25,55,.45)}
+.csrc p+p{margin-top:8px}
+.csrc .cnote{font-size:.85rem;opacity:.92}
+.csrc .ctopic{font-family:"Segoe UI","Frutiger","Trebuchet MS",Roboto,Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.04em;color:var(--muted);padding-left:0;text-indent:0;margin-bottom:8px}
+
+/* ==========================================================
+   AD SQUARE: Grade 4 Article Hub (early 2000s Frutiger Aero style)
+   ========================================================== */
+#adHub{display:flex;flex-direction:column;align-items:center;gap:6px;margin:34px auto 18px}
+#adHub .adlabel{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.adsq{container-type:inline-size;position:relative;display:block;width:min(100%,340px);aspect-ratio:1;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;
+  border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,60,110,.45),0 12px 28px rgba(0,30,70,.4),inset 0 0 18px rgba(255,255,255,.6);
+  background:radial-gradient(circle at 18% 8%,#fff 0,rgba(255,255,255,0) 32%),linear-gradient(180deg,#2aa8ec 0%,#6fd0ff 38%,#c9f1ff 62%,#e9fbff 72%);
+  transition:transform .25s ease,box-shadow .25s ease;-webkit-user-select:none;user-select:none}
+@media (hover:hover){.adsq:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 0 0 1px rgba(0,60,110,.45),0 18px 34px rgba(0,30,70,.45),inset 0 0 18px rgba(255,255,255,.7)}}
+.adsq:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.adsq .shine{position:absolute;left:-15%;right:-15%;top:-30%;height:62%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none;z-index:3}
+.adsq .rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 20% 6%,rgba(255,255,255,.22) 0 5deg,transparent 5deg 14deg);opacity:.55;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 20% 6%,#000,transparent 70%);mask-image:radial-gradient(circle at 20% 6%,#000,transparent 70%)}
+.adsq .bub{position:absolute;border-radius:50%;pointer-events:none;border:1px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,.25) 30%,rgba(120,220,255,.18) 62%,rgba(255,255,255,.5) 100%);
+  box-shadow:inset 0 -2cqw 3cqw rgba(0,150,220,.25),0 1px 4px rgba(0,80,130,.25);animation:adfloat 7s ease-in-out infinite}
+.adsq .b1{width:16cqw;height:16cqw;left:60%;top:4%}
+.adsq .b2{width:9cqw;height:9cqw;left:48%;top:36%;animation-delay:-2s}
+.adsq .b3{width:6cqw;height:6cqw;left:4%;top:52%;animation-delay:-4s}
+.adsq .b4{width:12cqw;height:12cqw;left:86%;top:46%;animation-delay:-1s}
+.adsq .b5{width:5cqw;height:5cqw;left:36%;top:60%;animation-delay:-5s}
+@keyframes adfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4cqw)}}
+.adsq .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;z-index:1}
+.adsq .ttl{position:absolute;left:7cqw;top:6cqw;z-index:4;line-height:.92}
+.adsq .ttl b{display:block;font-size:19cqw;font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 .6cqw 0 #0b6fb0,0 1.2cqw 2.4cqw rgba(0,60,110,.6)}
+.adsq .ttl span{display:block;font-size:11.5cqw;font-weight:600;letter-spacing:-.01em;margin-top:1cqw;
+  background:linear-gradient(180deg,#fff 0%,#d6f6ff 45%,#6fd6ff 55%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .5cqw 0 #0b6fb0) drop-shadow(0 1cqw 1.4cqw rgba(0,60,110,.45))}
+.adsq .tag{position:absolute;left:7cqw;top:42cqw;max-width:50cqw;line-height:1.25;z-index:4;font-size:4.6cqw;font-weight:600;letter-spacing:.02em;color:#0a5b92;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.adsq .orb{position:absolute;right:4cqw;bottom:14cqw;width:38cqw;height:38cqw;z-index:4;filter:drop-shadow(0 2cqw 2.2cqw rgba(0,50,90,.4));animation:adfloat 6s ease-in-out infinite}
+.adsq .burst{position:absolute;right:3cqw;top:3cqw;width:21cqw;height:21cqw;z-index:5;transform:rotate(12deg);filter:drop-shadow(0 1cqw 1.4cqw rgba(0,50,90,.4))}
+.adsq .burst text{font-family:"Segoe UI","Frutiger","Trebuchet MS",Arial,sans-serif;font-weight:800}
+.adsq .btn{position:absolute;left:7cqw;bottom:8cqw;z-index:5;display:inline-flex;align-items:center;gap:2.2cqw;padding:2.8cqw 5.2cqw 2.8cqw 3.2cqw;border-radius:999px;font-size:5.4cqw;font-weight:700;color:#fff;
+  text-shadow:0 1px 2px rgba(0,70,20,.7);border:1px solid #fff;
+  background:linear-gradient(180deg,#b6f36b 0%,#5fd23a 48%,#2fa81f 52%,#6fe04a 100%);
+  box-shadow:0 1.2cqw 2.4cqw rgba(0,60,20,.45),inset 0 .6cqw 0 rgba(255,255,255,.85),inset 0 -.8cqw 1.2cqw rgba(0,90,20,.35)}
+.adsq .btn i{display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#d9ffd0 60%,#9be58a);color:#1b8a12;font-style:normal;font-size:3.6cqw;text-shadow:none;box-shadow:0 1px 3px rgba(0,60,20,.5)}
+.adsq .free{position:absolute;left:7cqw;bottom:2.4cqw;z-index:5;font-size:3.1cqw;letter-spacing:.06em;color:#eaffe0;text-shadow:0 1px 2px rgba(0,60,20,.8)}
+@media (prefers-reduced-motion:reduce){.adsq .bub,.adsq .orb{animation:none}}
 </style>
 </head>
 
@@ -580,6 +629,48 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   </header>
   <section id="process" aria-label="Behind the Microphone: how we made our podcasts"></section>
   <div id="lists"></div>
+
+  <!-- ============ AD SQUARE: Grade 4 Article Hub (edit the href below to change where it goes) ============ -->
+  <aside id="adHub" aria-label="Advertisement for Grade 4 Article Hub">
+    <span class="adlabel">Advertisement</span>
+    <a class="adsq" id="adLink" href="https://mistercrikey.github.io/grade4/" target="_blank" rel="noopener" aria-label="Grade 4 Article Hub: read, investigate, discover. Explore now">
+      <div class="rays"></div>
+      <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i><i class="bub b5"></i>
+      <svg class="hills" viewBox="0 0 340 143" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="adG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8f56a"/><stop offset="1" stop-color="#3fb52a"/></linearGradient>
+          <linearGradient id="adG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee84c"/><stop offset="1" stop-color="#1f8f1c"/></linearGradient>
+        </defs>
+        <path d="M0 60Q90 10 190 48T340 30V143H0Z" fill="url(#adG1)"/>
+        <path d="M0 92Q110 48 220 84T340 70V143H0Z" fill="url(#adG2)"/>
+        <path d="M0 92Q110 48 220 84T340 70" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      </svg>
+      <div class="ttl"><b>Grade 4</b><span>Article Hub</span></div>
+      <div class="tag">Read. Investigate. Discover!</div>
+      <svg class="orb" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="adO" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#e9fbff"/><stop offset=".45" stop-color="#5cc8ff"/><stop offset="1" stop-color="#0a6fb8"/></radialGradient>
+          <linearGradient id="adGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.85)"/><stop offset="1" stop-color="rgba(255,255,255,.05)"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#adO)" stroke="#fff" stroke-width="2.5"/>
+        <rect x="30" y="24" width="48" height="62" rx="5" fill="#fff" stroke="#bfeaff" stroke-width="1.5" transform="rotate(-8 54 55)"/>
+        <g transform="rotate(-8 54 55)" fill="#5aa9d6"><rect x="36" y="32" width="36" height="7" rx="2" fill="#0a6fb8"/><rect x="36" y="46" width="36" height="3" rx="1.5"/><rect x="36" y="54" width="36" height="3" rx="1.5"/><rect x="36" y="62" width="24" height="3" rx="1.5"/><rect x="36" y="70" width="30" height="3" rx="1.5"/></g>
+        <circle cx="72" cy="68" r="19" fill="rgba(180,240,255,.35)" stroke="#fff" stroke-width="5"/>
+        <path d="M86 82L103 99" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <path d="M86 82L103 99" stroke="#2a95d6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M62 60a13 13 0 0 1 14-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        <ellipse cx="44" cy="26" rx="30" ry="16" fill="url(#adGl)" transform="rotate(-25 44 26)"/>
+      </svg>
+      <svg class="burst" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><radialGradient id="adB" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff7a8"/><stop offset=".6" stop-color="#ffc533"/><stop offset="1" stop-color="#ff8f1f"/></radialGradient></defs>
+        <polygon points="50,2 60,18 78,8 80,28 98,30 88,46 100,60 82,66 86,86 66,82 58,98 48,84 32,96 28,76 8,78 16,60 2,48 18,38 12,20 32,24 38,6" fill="url(#adB)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <text x="50" y="58" text-anchor="middle" font-size="25" fill="#c2410c" stroke="#fff" stroke-width=".6">NEW!</text>
+      </svg>
+      <span class="btn"><i>▶</i>Explore now</span>
+      <span class="free">100% free for all learners!</span>
+      <div class="shine"></div>
+    </a>
+  </aside>
 </div>
 
 <!-- ============ BOTTOM BAR ============ -->
@@ -679,6 +770,21 @@ const CATEGORIES = {
   mangroves: { emoji:"🌿", label:"Mangroves",   color:"#12a3a0", light:"#a0f0e0" },
   forests:   { emoji:"🌲", label:"Forests",     color:"#3aa23f", light:"#c2f58f" },
   coral:     { emoji:"🪸", label:"Coral reefs", color:"#0a8fb5", light:"#8ee8f0" }
+};
+
+/* ==========================================================
+   B1. SOURCES (academic citation shown in each episode's credits)
+   One entry per category. If one episode needs its own source, add  source:{...}  to that episode line.
+   author = list of "Surname, X."   date = "Year, Month Day"   title = article title (leave "" if I don't have it yet)
+   container = newspaper / website (shown in italics)   section = section / edition   publisher = organization
+   topic = what the article covers   note = extra line (for example photo credit)
+   ========================================================== */
+const SOURCES = {
+  coral:     { author:["Maes, J."], place:"São Paulo", date:"2026, March 2", title:"", container:"Folha de S.Paulo", section:"English edition, Science and Health" },
+  mangroves: { author:["Tol, S."], date:"2026, October 26", title:"", publisher:"Wetlands International" },
+  forests:   { author:["Wells, I.", "Guinto, J."], date:"2026, October 17", title:"", container:"BBC News", section:"Latin America", topic:"Brazil (Amazon rainforest and Cerrado savanna)" },
+  glaciers:  { author:["Flynn, R."], date:"2026, April 11", title:"‘Every drop of water counts’: Fear for the future of Argentina’s glaciers", container:"BBC News" },
+  beaches:   { author:[], org:"WWF-Brasil", date:"2010, February 4", title:"Restinga formation in São Paulo State may receive protected area", publisher:"WWF-Brasil", note:"Photo: © Adriana Mattoso." }
 };
 
 /* ==========================================================
@@ -1292,6 +1398,27 @@ document.addEventListener("dragstart",   e => e.preventDefault());
       b.textContent = a.name; sp.textContent = a.role || "Learner"; txt.append(b, sp);
       row.append(ava, txt); list.append(row);
     });
+    // academic source block (APA style): Author. (Date). Title. Container, Section. Publisher.
+    const old = document.getElementById("cSrc"); if (old) old.remove();
+    const src = e.source || SOURCES[e.cat];
+    if (src){
+      const wrap = document.createElement("div"); wrap.className = "csrc"; wrap.id = "cSrc";
+      const h = document.createElement("h4"); h.textContent = "Source"; wrap.append(h);
+      if (src.topic){ const t = document.createElement("p"); t.className = "ctopic"; t.textContent = src.topic; wrap.append(t); }
+      const p = document.createElement("p");
+      const add = (txt, em) => { if (!txt) return; const n = em ? document.createElement("i") : document.createTextNode(txt); if (em) n.textContent = txt; p.append(n); };
+      const a = src.author || [];
+      const who = a.length > 1 ? a.slice(0, -1).join(", ") + ", & " + a[a.length - 1] : (a[0] || src.org || "");
+      const dot = t => /[.?!”’]$/.test(t) ? t : t + ".";
+      add(dot(who) + " (" + src.date + "). ");
+      if (src.title) add(dot(src.title) + " ");
+      if (src.container){ add(src.container, true); add(src.section ? ", " + src.section + ". " : ". "); }
+      else if (src.section) add(src.section + ". ");
+      if (src.publisher && src.publisher !== who && src.publisher !== src.container) add(dot(src.publisher));
+      wrap.append(p);
+      if (src.note){ const n = document.createElement("p"); n.className = "cnote"; n.textContent = src.note; wrap.append(n); }
+      $(".cbody").append(wrap);
+    }
     box.classList.add("show"); box.setAttribute("aria-hidden", "false");
   };
   const close = () => { box.classList.remove("show"); box.setAttribute("aria-hidden", "true"); };
