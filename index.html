@@ -284,25 +284,23 @@ section h2 small{font-size:.85rem;color:var(--muted);font-weight:400}
 .slide.creds{--sym:0px}
 .slide.creds .big{display:none}
 .slide.creds h3{font-size:clamp(1.6rem,7vw,2.2rem);margin-bottom:14px}
-.slide.creds h3{margin-bottom:14px}
-.who{--k:#3cc8ff;position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:12px;align-items:start;margin-bottom:9px;padding:11px 14px 11px 11px;border-radius:18px;
+.slide.creds{padding-top:calc(var(--top) + 6px);padding-bottom:max(72px,calc(env(safe-area-inset-bottom) + 64px))}
+.slide.creds .num{margin-top:0}
+.slide.creds h3{margin-bottom:20px}
+.who{--k:#3cc8ff;position:relative;display:block;flex:none;margin-bottom:16px;padding:18px 18px 18px 16px;border-radius:20px;
   border:1px solid rgba(255,255,255,.6);overflow:hidden;
   background:linear-gradient(180deg,color-mix(in srgb,var(--k) 38%,transparent),color-mix(in srgb,var(--k) 12%,transparent));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,20,50,.25)}
 .who::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.02));pointer-events:none}   /* glossy Aero shine */
-.who .orb{grid-row:1/4;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,25,55,.55);
-  border:2px solid #fff;position:relative;
-  background:radial-gradient(circle at 35% 25%,#fff 0,color-mix(in srgb,var(--k) 70%,#fff) 22%,var(--k) 55%,color-mix(in srgb,var(--k) 55%,#042038) 100%);
-  box-shadow:0 3px 8px rgba(0,20,50,.4),inset 0 -4px 8px rgba(0,30,60,.25)}
-.who b{position:relative;display:block;font-size:1.08rem;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
-.who span{position:relative;display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:color-mix(in srgb,var(--k) 45%,#fff);text-shadow:0 1px 2px rgba(0,25,55,.55);margin-bottom:5px}
-.who p{position:relative;font-size:.86rem;line-height:1.38;font-weight:300}
+.who b{position:relative;display:block;font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:6px}
+.who span{position:relative;display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.35;color:color-mix(in srgb,var(--k) 45%,#fff);text-shadow:0 1px 2px rgba(0,25,55,.55);margin-bottom:10px}
+.who p{position:relative;font-size:.95rem;line-height:1.5;font-weight:300}
 .slide.intro h3{font-size:clamp(2.1rem,9.5vw,3.2rem)}
 /* sizing for every screen */
 @media (min-width:861px){.hero{padding:44px 44px 36px;min-height:260px}.hero .eyebrow{margin-bottom:48px}.hero .ghost{width:260px;height:260px;right:10px;bottom:-40px}}
 @media (max-width:520px){.hero{padding:22px 20px 20px;min-height:0;border-radius:20px}.hero .eyebrow{margin-bottom:22px;font-size:.66rem}.hero .sub{font-size:.95rem}.hero .go{margin-top:18px;font-size:.82rem}.hero .ghost{width:150px;height:150px}
   .slide{padding-left:24px;padding-right:24px}.sclose{right:10px}}
-@media (max-height:720px){.slide{--sym:88px}.slide h3{margin-bottom:12px}.slide p,.slide ul{font-size:1.02rem}.slide li{padding:8px 0}.slide.creds .who{padding:11px 0}.slide.creds{--sym:0px}}
+@media (max-height:720px){.slide{--sym:88px}.slide h3{margin-bottom:12px}.slide p,.slide ul{font-size:1.02rem}.slide li{padding:8px 0}.slide.creds .who{padding:16px 16px 16px 14px}.slide.creds{--sym:0px}}
 @media (max-height:560px){.slide{--sym:0px}.slide .big{display:none}}
 
 /* ==========================================================
@@ -1547,10 +1545,6 @@ const CREW = [
   { name:"Ms. Isadora Araújo", color:"#8fe03e", role:"Researching and Oracy Practicing", desc:"Guided learners building the research skills and oracy that give each podcast its voice." }
 ];
 
-/* credits go in one card, alphabetical by first name (titles like Mr./Ms. ignored) */
-const bare = n => n.replace(/^M[rs]\.\s+/, "");
-CREW.sort((a, b) => bare(a.name).localeCompare(bare(b.name), "en"));
-
 const PROCESS = [
   { sym:"mic", title:"Behind the Microphone", sub:"From first listen to final take." },
   { sym:"headphones", title:"It all started with listening", text:"Before making anything, we listened to a sample podcast. We noticed how the host opens, how the story is told and how sound keeps us interested." },
@@ -1609,7 +1603,7 @@ function buildStory(){
           <h3>${esc(p.title)}</h3>
           ${n === 0 ? `<p>${esc(p.sub)}</p><div class="hint">Swipe or tap →</div>`
             : p.kind === "intro" ? `<p>Six educators. One shared vision for Grade 4.</p>`
-            : p.credits ? p.credits.map(w => `<div class="who" style="--k:${w.color}"><i class="orb" aria-hidden="true">${esc(bare(w.name).charAt(0))}</i><b>${esc(w.name)}</b><span>${esc(w.role)}</span><p>${esc(w.desc)}</p></div>`).join("")
+            : p.credits ? p.credits.map(w => `<div class="who" style="--k:${w.color}"><b>${esc(w.name)}</b><span>${esc(w.role)}</span><p>${esc(w.desc)}</p></div>`).join("")
             : p.items ? `<ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>${esc(p.text)}</p>`}
         </article>`; }).join("")}
       </div>
