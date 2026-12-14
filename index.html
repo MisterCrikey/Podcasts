@@ -283,12 +283,20 @@ section h2 small{font-size:.85rem;color:var(--muted);font-weight:400}
 /* credits slides */
 .slide.creds{--sym:0px}
 .slide.creds .big{display:none}
-.slide.creds h3{font-size:clamp(1.8rem,7.5vw,2.5rem);margin-bottom:18px}
-.who{padding:14px 0;border-top:1px solid rgba(255,255,255,.28)}
-.who:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
-.who b{display:block;font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
-.who span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:8px}
-.who p{font-size:.95rem;line-height:1.45;font-weight:300}
+.slide.creds h3{font-size:clamp(1.6rem,7vw,2.2rem);margin-bottom:14px}
+.slide.creds h3{margin-bottom:14px}
+.who{--k:#3cc8ff;position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:12px;align-items:start;margin-bottom:9px;padding:11px 14px 11px 11px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.6);overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--k) 38%,transparent),color-mix(in srgb,var(--k) 12%,transparent));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,20,50,.25)}
+.who::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.02));pointer-events:none}   /* glossy Aero shine */
+.who .orb{grid-row:1/4;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,25,55,.55);
+  border:2px solid #fff;position:relative;
+  background:radial-gradient(circle at 35% 25%,#fff 0,color-mix(in srgb,var(--k) 70%,#fff) 22%,var(--k) 55%,color-mix(in srgb,var(--k) 55%,#042038) 100%);
+  box-shadow:0 3px 8px rgba(0,20,50,.4),inset 0 -4px 8px rgba(0,30,60,.25)}
+.who b{position:relative;display:block;font-size:1.08rem;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.who span{position:relative;display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:color-mix(in srgb,var(--k) 45%,#fff);text-shadow:0 1px 2px rgba(0,25,55,.55);margin-bottom:5px}
+.who p{position:relative;font-size:.86rem;line-height:1.38;font-weight:300}
 .slide.intro h3{font-size:clamp(2.1rem,9.5vw,3.2rem)}
 /* sizing for every screen */
 @media (min-width:861px){.hero{padding:44px 44px 36px;min-height:260px}.hero .eyebrow{margin-bottom:48px}.hero .ghost{width:260px;height:260px;right:10px;bottom:-40px}}
@@ -593,6 +601,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 /* ==========================================================
    AD SQUARE: Grade 4 Article Hub (early 2000s Frutiger Aero style)
    ========================================================== */
+#siteFoot{text-align:center;margin:8px auto 0;padding:14px 16px 4px;max-width:640px;border-top:1px solid rgba(255,255,255,.3);font-size:.74rem;line-height:1.55;letter-spacing:.03em;color:rgba(255,255,255,.82)}
+#siteFoot b{font-weight:600;color:#fff}
 #adHub{display:flex;flex-direction:column;align-items:center;gap:6px;margin:34px auto 18px}
 #adHub .adlabel{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .adsq{container-type:inline-size;position:relative;display:block;width:min(100%,340px);aspect-ratio:1;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;
@@ -696,6 +706,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
       <div class="shine"></div>
     </a>
   </aside>
+
+  <footer id="siteFoot">
+    Created by <b>Lucas Farias</b> for educational purposes<br>as part of an International Baccalaureate (IB) investigation.
+  </footer>
 </div>
 
 <!-- ============ BOTTOM BAR ============ -->
@@ -1525,13 +1539,17 @@ const SYMBOLS = {
 };
 
 const CREW = [
-  { name:"Ms. Jennifer Viñas", role:"Lead Vision for Language Planning", desc:"Set the strategic direction for the unit's language learning" },
-  { name:"Mr. Lucas Farias", role:"Language Resource Creation", desc:"Designed Glorbic and produced the learning resources alongside its listening experience." },
-  { name:"Mr. Cesar Mori", role:"Social Studies Investigative Approach", desc:"Led the investigative framework on social studies and historical processes." },
-  { name:"Ms. Livia Ribeiro", role:"Creative Visual Covers for Podcasts", desc:"Art direction and original cover artwork producing visual identity." },
-  { name:"Mr. Stephen Evison", role:"Geography and Unit Studies", desc:"Anchored the unit in geography studies, connecting each ecosystem to the central idea." },
-  { name:"Ms. Isadora Araújo", role:"Researching and Oracy Practicing", desc:"Guided learners building the research skills and oracy that give each podcast its voice." }
+  { name:"Ms. Jennifer Viñas", color:"#ffc233", role:"Lead Vision for Language Planning", desc:"Set the strategic direction for the unit's language learning" },
+  { name:"Mr. Lucas Farias", color:"#a58bff", role:"Language Resource Creation", desc:"Designed Glorbic and produced the learning resources alongside its listening experience." },
+  { name:"Mr. Cesar Mori", color:"#3cc8ff", role:"Social Studies Investigative Approach", desc:"Led the investigative framework on social studies and historical processes." },
+  { name:"Ms. Livia Ribeiro", color:"#ff6fae", role:"Creative Visual Covers for Podcasts", desc:"Art direction and original cover artwork producing visual identity." },
+  { name:"Mr. Stephen Evison", color:"#ff7e45", role:"Geography and Unit Studies", desc:"Anchored the unit in geography studies, connecting each ecosystem to the central idea." },
+  { name:"Ms. Isadora Araújo", color:"#8fe03e", role:"Researching and Oracy Practicing", desc:"Guided learners building the research skills and oracy that give each podcast its voice." }
 ];
+
+/* credits go in one card, alphabetical by first name (titles like Mr./Ms. ignored) */
+const bare = n => n.replace(/^M[rs]\.\s+/, "");
+CREW.sort((a, b) => bare(a.name).localeCompare(bare(b.name), "en"));
 
 const PROCESS = [
   { sym:"mic", title:"Behind the Microphone", sub:"From first listen to final take." },
@@ -1550,9 +1568,7 @@ const PROCESS = [
   { sym:"music", title:"Music and sound effects", text:"Each group chose their background music and funny sound effects to set the mood and catch the audience's attention." },
   { sym:"wave", title:"Finding our podcast voices", text:"We practised reading with fluency, expression and clarity, so listeners would learn something new and enjoy listening." },
   { sym:"rec", title:"Recording", text:"With scripts ready and voices warmed up, we recorded our episodes, ready to share them with you." },
-  { sym:"group", kind:"intro", title:"The people behind the microphone", sub:"Credits", c1:"#8fb7e0", c2:"#0f3a73" },
-  { sym:"group", kind:"credits", title:"Vision & Resources", c1:"#8fb7e0", c2:"#0f3a73", credits:CREW.slice(0, 3) },
-  { sym:"group", kind:"credits", title:"Creativity & Inquiry", c1:"#8fb7e0", c2:"#0f3a73", credits:CREW.slice(3) },
+  { sym:"group", kind:"credits", title:"The people behind the microphone", c1:"#8fb7e0", c2:"#0f3a73", credits:CREW },
   { sym:"planet", title:"Press play!", text:"Our podcasts help us value the natural environment and think about ways to protect it. Scroll down and listen!" }
 ];
 
@@ -1593,11 +1609,11 @@ function buildStory(){
           <h3>${esc(p.title)}</h3>
           ${n === 0 ? `<p>${esc(p.sub)}</p><div class="hint">Swipe or tap →</div>`
             : p.kind === "intro" ? `<p>Six educators. One shared vision for Grade 4.</p>`
-            : p.credits ? p.credits.map(w => `<div class="who"><b>${esc(w.name)}</b><span>${esc(w.role)}</span><p>${esc(w.desc)}</p></div>`).join("")
+            : p.credits ? p.credits.map(w => `<div class="who" style="--k:${w.color}"><i class="orb" aria-hidden="true">${esc(bare(w.name).charAt(0))}</i><b>${esc(w.name)}</b><span>${esc(w.role)}</span><p>${esc(w.desc)}</p></div>`).join("")
             : p.items ? `<ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>${esc(p.text)}</p>`}
         </article>`; }).join("")}
       </div>
-      <div class="stop"><div class="segs" id="segs">${PROCESS.map((p, n) => `<i style="--dur:${p.kind === "credits" ? 12000 : n === 0 ? 5000 : 8000}ms"></i>`).join("")}</div></div>
+      <div class="stop"><div class="segs" id="segs">${PROCESS.map((p, n) => `<i style="--dur:${p.kind === "credits" ? 20000 : n === 0 ? 5000 : 8000}ms"></i>`).join("")}</div></div>
       <button class="ib sclose" id="sclose" type="button" aria-label="Close">${CLOSE_X}</button>
       <div class="sarrows">
         <button class="ib l" id="sprev" type="button" aria-label="Previous card">${CHEV_L}</button>
